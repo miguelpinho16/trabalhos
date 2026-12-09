@@ -1,0 +1,42 @@
+\babel@toc {portuguese}{}\relax 
+\contentsline {section}{\numberline {1}Introdução}{2}{section.1}%
+\contentsline {section}{\numberline {2}Desenvolvimento}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Análise teórica do conversor}{3}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Tensão de saída em função do \textit {duty-cycle}}{3}{subsubsection.2.1.1}%
+\contentsline {paragraph}{Balanço de carga em $C_1$.}{3}{paragraph*.3}%
+\contentsline {paragraph}{Tensão no nó $A$.}{4}{paragraph*.4}%
+\contentsline {paragraph}{Balanço volt-segundo na bobina.}{4}{paragraph*.5}%
+\contentsline {subsubsection}{\numberline {2.1.2}Corrente na bobina}{4}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}\textit {Ripple} da tensão de saída}{5}{subsubsection.2.1.3}%
+\contentsline {paragraph}{Fase $\Phi _2$ (duração $D\,T_{clk}$).}{5}{paragraph*.6}%
+\contentsline {paragraph}{Início de $\Phi _1$: redistribuição de carga.}{5}{paragraph*.7}%
+\contentsline {paragraph}{Fase $\Phi _1$ (duração $(1-D)\,T_{clk}$).}{5}{paragraph*.8}%
+\contentsline {paragraph}{\textit {Ripple} pico a pico.}{5}{paragraph*.9}%
+\contentsline {subsection}{\numberline {2.2}Simulação do conversor com interruptores ideais}{6}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Dimensionamento e circuito de teste}{6}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Formas de onda em regime permanente}{8}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Comparação com os valores teóricos}{9}{subsubsection.2.2.3}%
+\contentsline {paragraph}{Configuração A.}{9}{paragraph*.18}%
+\contentsline {paragraph}{Configuração B.}{9}{paragraph*.19}%
+\contentsline {subsubsection}{\numberline {2.2.4}Variação do \textit {duty-cycle}}{10}{subsubsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.3}Projeto do controlador}{13}{subsection.2.3}%
+\contentsline {paragraph}{Amplificador de erro.}{13}{paragraph*.29}%
+\contentsline {paragraph}{Modulador PWM.}{14}{paragraph*.30}%
+\contentsline {paragraph}{Gerador de fases não sobrepostas.}{14}{paragraph*.31}%
+\contentsline {paragraph}{Polaridade da malha.}{14}{paragraph*.32}%
+\contentsline {paragraph}{Estabilidade.}{14}{paragraph*.33}%
+\contentsline {paragraph}{Dimensionamento.}{14}{paragraph*.34}%
+\contentsline {subsection}{\numberline {2.4}Simulação do circuito completo}{15}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Funcionamento em malha fechada}{15}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Regulação com a carga}{17}{subsubsection.2.4.2}%
+\contentsline {subsubsection}{\numberline {2.4.3}Efeito da capacidade parasita e eficiência em função de $V_{out}$}{17}{subsubsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.5}Dimensionamento dos transístores}{18}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Escolha e dimensionamento}{18}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Simulação com transístores}{19}{subsubsection.2.5.2}%
+\contentsline {subsubsection}{\numberline {2.5.3}Varrimento de $V_{ref}$ e tensões máximas}{21}{subsubsection.2.5.3}%
+\contentsline {paragraph}{Tensões máximas.}{22}{paragraph*.54}%
+\contentsline {paragraph}{Eficiência.}{23}{paragraph*.55}%
+\contentsline {subsection}{\numberline {2.6}Bobina real da tecnologia}{23}{subsection.2.6}%
+\contentsline {section}{\numberline {3}Conclusão}{24}{section.3}%
+\contentsline {section}{Refer\^encias}{25}{section.3}%
+\contentsfinish 
