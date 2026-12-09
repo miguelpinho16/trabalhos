@@ -1,0 +1,580 @@
+% ==============================================
+% ELEMENTO: DESENVOLVIMENTO
+% ==============================================
+\section{Desenvolvimento}
+\label{sec:desenvolvimento}
+
+% ----------------------------------------------
+\subsection{Análise teórica do conversor}
+\label{sec:analise}
+
+Na análise considera-se o conversor em regime permanente, com período de relógio $T_{clk}$ dividido em duas fases não
+sobrepostas: $\Phi_1$, de duração $T_1$, e $\Phi_2$, de duração $T_2$. O \textit{duty-cycle} $D$ é definido como a
+fração do período em que o circuito está na fase $\Phi_2$:
+\begin{equation}
+    T_{clk} = T_1 + T_2, \qquad D = \frac{T_2}{T_{clk}}, \qquad T_1 = (1-D)\,T_{clk}, \qquad T_2 = D\,T_{clk}.
+    \label{eq:def_D}
+\end{equation}
+
+Admite-se, como indicado no enunciado, que a tensão de saída $V_{out}$ e a tensão no condensador comutado $V_{C1}$ são
+constantes durante um período de relógio. Como na fase $\Phi_1$ o condensador $C_1$ fica em paralelo com a saída,
+considera-se $V_{C1} \approx V_{out}$. Designa-se por $A$ o nó entre a bobina e o condensador $C_1$.
+
+O enunciado pede a análise do conversor ideal, ou seja com interruptores e bobina sem perdas. Para perceber depois as
+diferenças observadas em simulação, a dedução é feita de forma mais geral: cada interruptor fechado é modelado por uma
+resistência $R_{on}$ e, numa segunda etapa, inclui-se a resistência série da bobina $R_L$. O resultado ideal pedido
+obtém-se como caso particular, fazendo $R_{on} = 0$ e $R_L = 0$. Nas alíneas seguintes usa-se este caso ideal, a menos
+que se indique o contrário. Coerentemente, a validação em simulação da secção~\ref{sec:sim_ideal} usa
+$R_{on} \approx 0$ (1~m$\Omega$) e $R_L = 0$.
+
+Substituindo os interruptores fechados por resistências $R_{on}$ e retirando os abertos, obtêm-se os circuitos
+equivalentes de cada fase.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{IMAGENS/fase1.jpg}
+        \caption{Fase $\Phi_1$.}
+        \label{fig:fase1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{IMAGENS/fase2.jpg}
+        \caption{Fase $\Phi_2$.}
+        \label{fig:fase2}
+    \end{subfigure}
+    \caption{Circuitos equivalentes do conversor SIC em cada fase.}
+    \label{fig:fases}
+\end{figure}
+
+Na fase $\Phi_1$ (Fig.~\ref{fig:fase1}), o nó $A$ fica ligado à saída e $C_1$ fica entre a saída e a massa, em paralelo
+com $C_{out}$. Na fase $\Phi_2$ (Fig.~\ref{fig:fase2}), $C_1$ fica em série entre a bobina e a saída, com a placa que
+estava ligada à saída do lado da bobina, pelo que o nó $A$ fica a uma tensão $V_{out} + V_{C1}$.
+
+% ----------------------------------------------
+\subsubsection{Tensão de saída em função do \textit{duty-cycle}}
+\label{sec:alinea_a}
+
+\paragraph{Balanço de carga em $C_1$.}
+Em regime permanente, a carga que $C_1$ recebe numa fase tem de ser devolvida na outra. Na fase $\Phi_2$, a corrente da
+bobina $I_L$ atravessa $C_1$ durante $T_2$ e carrega-o com $Q = I_L T_2$. Na fase $\Phi_1$, $C_1$ devolve esta carga à
+saída e a bobina entrega ainda $I_L T_1$. A carga entregue à saída num período é então
+\begin{equation}
+    Q_{out} = \underbrace{I_L T_1 + I_L T_2}_{\Phi_1} + \underbrace{I_L T_2}_{\Phi_2} = I_L\,T_{clk}\,(1+D),
+\end{equation}
+pelo que a corrente de saída e a corrente média na bobina se relacionam por
+\begin{equation}
+    I_{out} = (1+D)\,I_L \quad\Longrightarrow\quad I_L = \frac{I_{out}}{1+D} = \frac{V_{out}}{R_{load}(1+D)}.
+    \label{eq:IL_Iout}
+\end{equation}
+A bobina conduz assim uma corrente média inferior à corrente de carga. Esta é a principal vantagem do conversor SIC
+face a um conversor \textit{buck}, em que $I_L = I_{out}$.
+
+\paragraph{Tensão no nó $A$.}
+Na fase $\Phi_1$, o interruptor que liga o nó $A$ à saída conduz a corrente da bobina e a corrente de descarga de $C_1$,
+pelo que
+\begin{equation}
+    v_A = V_{out} + R_{on}\,i_{S1}(t), \qquad \int_{T_1} i_{S1}\,dt = I_L T_1 + I_L T_2 = I_L\,T_{clk}.
+\end{equation}
+Na fase $\Phi_2$, a corrente da bobina atravessa $C_1$ e o interruptor de $\Phi_2$:
+\begin{equation}
+    v_A = V_{out} + V_{C1} + R_{on} I_L = 2V_{out} + R_{on} I_L.
+\end{equation}
+
+\paragraph{Balanço volt-segundo na bobina.}
+Em regime permanente, a corrente na bobina no fim do período é igual à do início, pelo que o valor médio da tensão
+$v_L = V_{IN} - v_A$ é nulo:
+\begin{equation}
+    \int_0^{T_{clk}} (V_{IN} - v_A)\,dt = 0
+    \;\Longrightarrow\;
+    (V_{IN}-V_{out})\,T_1 - R_{on} I_L T_{clk} + (V_{IN} - 2V_{out} - R_{on} I_L)\,T_2 = 0.
+\end{equation}
+Dividindo por $T_{clk}$ e usando~\eqref{eq:def_D}:
+\begin{equation}
+    V_{IN} - V_{out}(1+D) - R_{on}\,I_L\,(1+D) = 0.
+\end{equation}
+Substituindo $I_L(1+D) = V_{out}/R_{load}$, de~\eqref{eq:IL_Iout}, obtém-se
+\begin{equation}
+    \boxed{V_{out} = \frac{V_{IN}}{(1+D) + \dfrac{R_{on}}{R_{load}}}}
+    \label{eq:vout_ron}
+\end{equation}
+
+No caso ideal ($R_{on} = 0$), a tensão de saída depende apenas do \textit{duty-cycle}:
+\begin{equation}
+    \boxed{\frac{V_{out}}{V_{IN}} = \frac{1}{1+D}}
+    \label{eq:vout_ideal}
+\end{equation}
+Para $D = 0$ (circuito sempre em $\Phi_1$) obtém-se $V_{out} = V_{IN}$, e para $D = 1$ (sempre em $\Phi_2$) obtém-se
+$V_{out} = V_{IN}/2$. A razão de conversão $VCR = V_{out}/V_{IN}$ varia portanto entre $1/2$ e $1$.
+
+Incluindo a resistência série da bobina, $R_L$, atravessada por $I_L$ durante todo o período, acrescenta-se o termo
+$R_L I_L$ ao balanço volt-segundo, e obtém-se
+\begin{equation}
+    V_{out} = \frac{V_{IN}}{(1+D) + \dfrac{R_{on}}{R_{load}} + \dfrac{R_L}{R_{load}(1+D)}}.
+    \label{eq:vout_ron_rl}
+\end{equation}
+Com perdas, a tensão de saída passa a depender também da carga, o que justifica o uso de um controlador que ajuste $D$
+para manter $V_{out}$ constante.
+
+% ----------------------------------------------
+\subsubsection{Corrente na bobina}
+\label{sec:alinea_b}
+
+Como $v_L = L\,di_L/dt$ e a tensão na bobina é constante em cada fase, a corrente varia linearmente:
+\begin{equation}
+    i_L(t) = i_L(t_0) + \frac{1}{L}\int_{t_0}^{t} v_L\,d\tau = i_L(t_0) + \frac{v_L}{L}\,(t - t_0).
+\end{equation}
+
+Considerando o caso ideal ($R_{on} = R_L = 0$), em $\Phi_1$ ($0 \le t \le T_1$) a tensão na bobina é $V_{IN} - V_{out} > 0$ e a corrente
+sobe. Em $\Phi_2$ ($T_1 \le t \le T_{clk}$) a tensão é $V_{IN} - 2V_{out} < 0$, porque $V_{out} > V_{IN}/2$, e a
+corrente desce:
+\begin{equation}
+    i_L(t) =
+    \begin{cases}
+        I_{min} + \dfrac{V_{IN}-V_{out}}{L}\,t, & 0 \le t \le T_1 \\[3mm]
+        I_{max} - \dfrac{2V_{out}-V_{IN}}{L}\,(t-T_1), & T_1 \le t \le T_{clk}
+    \end{cases}
+    \label{eq:iL_t}
+\end{equation}
+
+O \textit{ripple} pico a pico corresponde à subida durante $\Phi_1$:
+\begin{equation}
+    \Delta I_L = I_{max} - I_{min} = \frac{V_{IN}-V_{out}}{L}\,(1-D)\,T_{clk}.
+\end{equation}
+Substituindo $V_{IN} - V_{out} = V_{IN}\,D/(1+D)$, de~\eqref{eq:vout_ideal}:
+\begin{equation}
+    \boxed{\Delta I_L = \frac{V_{IN}\,T_{clk}}{L}\cdot\frac{D(1-D)}{1+D}}
+    \label{eq:dIL}
+\end{equation}
+Calculando a descida durante $\Phi_2$ obtém-se o mesmo resultado, como exige o regime permanente. Escrito em função de
+$VCR$, com $D = 1/VCR - 1$:
+\begin{equation}
+    \Delta I_L = \frac{V_{IN}\,T_{clk}}{L}\cdot\frac{(1-VCR)(2\,VCR-1)}{VCR}.
+    \label{eq:dIL_vcr}
+\end{equation}
+O \textit{ripple} anula-se nos extremos ($VCR = 1/2$ e $VCR = 1$) e é máximo para $D = \sqrt{2}-1 \approx 0{,}414$, ou
+seja $VCR \approx 0{,}707$.
+
+A forma de onda é triangular, pelo que o seu valor médio coincide com o ponto médio. O valor médio é dado
+por~\eqref{eq:IL_Iout}:
+\begin{equation}
+    \boxed{I_{L,med} = \frac{I_{out}}{1+D} = \frac{V_{out}}{R_{load}(1+D)}}
+    \qquad
+    I_{max} = I_{L,med} + \frac{\Delta I_L}{2}, \qquad I_{min} = I_{L,med} - \frac{\Delta I_L}{2}.
+    \label{eq:IL_med}
+\end{equation}
+No caso ideal, $I_{L,med} = V_{IN}/[R_{load}(1+D)^2]$.
+
+% ----------------------------------------------
+\subsubsection{\textit{Ripple} da tensão de saída}
+\label{sec:alinea_c}
+
+Para obter uma expressão aproximada do \textit{ripple} da tensão de saída em regime permanente, despreza-se o
+\textit{ripple} da corrente na bobina, isto é, considera-se $i_L \approx I_L$ constante, e admite-se que a carga
+consome uma corrente constante $I_{out} = (1+D)\,I_L$, de~\eqref{eq:IL_Iout}. Em cada fase analisa-se a capacidade
+ligada à saída e a corrente líquida que nela entra.
+
+\paragraph{Fase $\Phi_2$ (duração $D\,T_{clk}$).}
+A bobina entrega $I_L$ à saída através de $C_1$, e à saída está ligado apenas $C_{out}$. A corrente líquida em
+$C_{out}$ é $I_L - I_{out} = -D\,I_L < 0$, pelo que a tensão de saída desce:
+\begin{equation}
+    \Delta V_2 = \frac{D\,I_L \cdot D\,T_{clk}}{C_{out}}.
+\end{equation}
+Simultaneamente, $C_1$ é carregado pela corrente da bobina, e a sua tensão sobe
+\begin{equation}
+    \Delta V_{C1} = \frac{I_L\,D\,T_{clk}}{C_1}.
+    \label{eq:dVC1}
+\end{equation}
+
+\paragraph{Início de $\Phi_1$: redistribuição de carga.}
+No início de $\Phi_1$, $C_1$, carregado a uma tensão superior a $V_{out}$, é ligado em paralelo com $C_{out}$. A carga
+redistribui-se entre os dois condensadores e a tensão de saída sobe bruscamente. Com interruptores ideais este salto é
+instantâneo. Com $R_{on}$ finito é uma exponencial de constante de tempo
+$\tau \approx 2R_{on}\,C_1 C_{out}/(C_1 + C_{out})$.
+
+\paragraph{Fase $\Phi_1$ (duração $(1-D)\,T_{clk}$).}
+À saída estão ligados $C_1$ e $C_{out}$ em paralelo, e a corrente líquida continua a ser $-D\,I_L$, pelo que a tensão
+de saída volta a descer, agora mais lentamente:
+\begin{equation}
+    \Delta V_1 = \frac{D\,I_L \cdot (1-D)\,T_{clk}}{C_1 + C_{out}}.
+\end{equation}
+
+\paragraph{\textit{Ripple} pico a pico.}
+Em regime permanente, o salto no início de $\Phi_1$ compensa exatamente as duas descidas. O \textit{ripple} pico a pico
+é então a soma destas:
+\begin{equation}
+    \boxed{\Delta V_{out} \approx D\,I_L\,T_{clk}\left[\frac{D}{C_{out}} + \frac{1-D}{C_1 + C_{out}}\right],
+    \qquad I_L = \frac{V_{out}}{R_{load}(1+D)}}
+    \label{eq:dVout}
+\end{equation}
+A tensão de saída tem assim a forma de um dente de serra: sobe bruscamente no início de $\Phi_1$ e desce durante o
+resto do período, mais depressa em $\Phi_2$, quando só $C_{out}$ está ligado à saída. O \textit{ripple} anula-se para
+$D = 0$, em que não há redistribuição de carga, e diminui com o aumento da frequência de comutação e das capacidades.
+
+Esta expressão é aproximada, porque despreza o \textit{ripple} da corrente na bobina. Como se verá, com os valores
+usados $\Delta I_L$ é da mesma ordem de grandeza de $I_L$, pelo que em parte do período a bobina entrega mais corrente
+do que a carga consome, o que atenua as descidas da tensão de saída.
+
+% ----------------------------------------------
+\subsection{Simulação do conversor com interruptores ideais}
+\label{sec:sim_ideal}
+
+\subsubsection{Dimensionamento e circuito de teste}
+\label{sec:dimensionamento}
+
+Para a simulação no Cadence usaram-se os valores de dimensionamento do conversor SIC do artigo~\cite{tang2021},
+apresentados na Tabela~I desse trabalho, e as mesmas condições de simulação que os autores usam para comparar as
+topologias: tensão de entrada de 1~V e carga de 2,5~$\Omega$. Estes valores estão resumidos na
+Tabela~\ref{tab:dimensionamento}.
+
+\begin{table}[H]
+    \centering
+    \caption{Parâmetros do conversor SIC usados na simulação~\cite{tang2021}.}
+    \label{tab:dimensionamento}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor} \\ \hline
+        Tensão de entrada & $V_{IN}$ & 1~V \\ \hline
+        Frequência de comutação & $f_{sw} = 1/T_{clk}$ & 450~MHz ($T_{clk} = 2{,}22$~ns) \\ \hline
+        Indutância & $L_1$ & 1~nH \\ \hline
+        Resistência série da bobina (a $f_{sw}$) & $R_L$ & 590~m$\Omega$ \\ \hline
+        Condensador comutado & $C_1$ ($C_{FLY}$) & 1,7~nF \\ \hline
+        Condensador de saída & $C_{out}$ & 3,1~nF \\ \hline
+        Resistência de cada interruptor & $R_{on}$ & 112~m$\Omega$ \\ \hline
+        Carga & $R_{load}$ & 2,5~$\Omega$ \\ \hline
+    \end{tabular}
+\end{table}
+
+A carga de 2,5~$\Omega$ confirma-se a partir da Fig.~8 do artigo. Para o conversor \textit{buck} a corrente média na
+bobina é igual à corrente de carga, e os pontos $(VCR;\,I_L) = (0{,}5;\,0{,}20~\text{A})$ e $(0{,}7;\,0{,}28~\text{A})$
+dão ambos $R_{load} = VCR\cdot V_{IN}/I_L = 2{,}5~\Omega$.
+
+O circuito de teste e o esquemático do conversor implementado são apresentados em seguida.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGENS/testbench.png}
+    \caption{Circuito de teste do conversor SIC no Cadence.}
+    \label{fig:testbench}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{IMAGENS/esquematico_SIC.png}
+    \caption{Esquemático do conversor SIC com interruptores ideais.}
+    \label{fig:esquematico_SIC}
+\end{figure}
+
+No circuito de teste (Fig.~\ref{fig:testbench}), o conversor é alimentado por uma fonte DC $V_{IN}$ e carregado pela
+resistência $R_{load}$. As fases $\Phi_1$ e $\Phi_2$ são geradas por duas fontes de impulsos complementares, entre 0~V
+e $V_{IN}$, com período $T_{clk}$ e tempos de subida e descida de 20~ps.
+% TODO: indicar qual das fontes tem largura D*T_clk (deve ser a de Phi_2, de acordo com a definição de D)
+
+No esquemático do conversor (Fig.~\ref{fig:esquematico_SIC}), os interruptores são modelados por interruptores ideais
+controlados por tensão, com resistência $R_{on}$ quando fechados e 1~T$\Omega$ quando abertos. Os nós $A$ (entre a
+bobina e $C_1$) e $N$ (placa inferior de $C_1$) foram identificados para medir as tensões internas. Nestas simulações
+não se incluiu a resistência série da bobina ($R_L = 0$).
+
+Nas primeiras simulações, as transições das fases deixavam momentaneamente os três interruptores abertos. A corrente da
+bobina ficava sem caminho e provocava picos de tensão de dezenas de volts nos nós $A$ e $N$, além de problemas de
+convergência. Para os evitar acrescentaram-se pequenas capacidades de 1~pF dos nós $A$ e $N$ para a massa, que
+representam as capacidades parasitas destes nós e são desprezáveis face a $C_1$ e $C_{out}$.
+
+A análise transitória tem a duração de 1000 períodos de relógio, e todas as grandezas médias e pico a pico são medidas
+nos últimos 100 períodos (entre $900\,T_{clk}$ e $1000\,T_{clk}$), de forma a garantir o regime permanente. A eficiência
+é calculada como $\eta = P_{out}/P_{in}$, com as potências médias na carga e na fonte de entrada.
+
+% ----------------------------------------------
+\subsubsection{Formas de onda em regime permanente}
+\label{sec:formas_onda}
+
+As formas de onda seguintes foram obtidas para $D = 0{,}5$, com $R_{on} = 112$~m$\Omega$ e $R_L = 0$.
+% TODO: repetir/confirmar com R_on = 1 mOhm (caso ideal) e substituir as figuras, se necessário
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGENS/vpulses.png}
+    \caption{Sinais de comando das fases $\Phi_1$ e $\Phi_2$ ($D = 0{,}5$).}
+    \label{fig:vpulses}
+\end{figure}
+
+Os sinais de comando (Fig.~\ref{fig:vpulses}) são complementares, variam entre 0 e 1~V e têm período de 2,22~ns. A
+frequência medida é de 450,5~MHz.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGENS/iL.png}
+    \caption{Corrente na bobina $L_1$ ($D = 0{,}5$).}
+    \label{fig:iL}
+\end{figure}
+
+A corrente na bobina (Fig.~\ref{fig:iL}) tem a forma triangular prevista em~\eqref{eq:iL_t}: sobe durante $\Phi_1$ e
+desce durante $\Phi_2$. Varia entre aproximadamente 0 e 0,38~A, ou seja $I_{min} \approx 0$, como previsto para estes
+valores. Após um transitório inicial, a corrente estabiliza em poucas dezenas de nanossegundos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGENS/vout_vcfly.png}
+    \caption{Tensão de saída $V_{out}$ e tensão no condensador comutado $V_{C1}$ ($D = 0{,}5$).}
+    \label{fig:vout_vcfly}
+\end{figure}
+
+Na Fig.~\ref{fig:vout_vcfly}, a tensão em $C_1$ sobe linearmente durante $\Phi_2$, quando é carregado pela corrente
+da bobina. Durante $\Phi_1$ desce exponencialmente, ao descarregar para a saída através de dois interruptores, com
+constante de tempo da ordem de $2R_{on}C_1 \approx 0{,}38$~ns. Observa-se que $V_{C1}$ se mantém sempre acima de
+$V_{out}$, o que contraria a hipótese $V_{C1} \approx V_{out}$ usada na análise. Esta diferença é discutida na
+secção~\ref{sec:comparacao}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGENS/correntes_interruptores.png}
+    \caption{Correntes nos interruptores ($D = 0{,}5$).}
+    \label{fig:correntes_interruptores}
+\end{figure}
+
+As correntes nos interruptores (Fig.~\ref{fig:correntes_interruptores}) confirmam a análise do balanço de carga da
+secção~\ref{sec:alinea_a}:
+\begin{itemize}
+    \item o interruptor de $\Phi_1$ que liga o nó $A$ à saída apresenta, no início de $\Phi_1$, um pico que decai
+    exponencialmente. Este interruptor conduz a corrente da bobina e a descarga de $C_1$;
+    \item o interruptor de $\Phi_1$ que liga $C_1$ à massa conduz o mesmo pico, pois é o caminho de retorno da
+    descarga de $C_1$;
+    \item o interruptor de $\Phi_2$ conduz apenas a corrente da bobina, que desce linearmente durante $\Phi_2$.
+\end{itemize}
+
+% ----------------------------------------------
+\subsubsection{Comparação com os valores teóricos}
+\label{sec:comparacao}
+
+A Tabela~\ref{tab:comparacao} compara os valores medidos em simulação ($D = 0{,}5$, $R_{on} = 112$~m$\Omega$,
+$R_L = 0$) com os valores teóricos das alíneas anteriores.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparação entre os valores teóricos e simulados ($D = 0{,}5$, $R_{on} = 112$~m$\Omega$, $R_L = 0$).}
+    \label{tab:comparacao}
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \textbf{Grandeza} & \textbf{Expressão} & \textbf{Teórico} & \textbf{Simulado} & \textbf{Erro} \\ \hline
+        $V_{out}$ (ideal) & \eqref{eq:vout_ideal} & 666,7~mV & 610,5~mV & $-8{,}4$\,\% \\ \hline
+        $V_{out}$ (com $R_{on}$) & \eqref{eq:vout_ron} & 647,3~mV & 610,5~mV & $-5{,}7$\,\% \\ \hline
+        $I_{L,med}$ & \eqref{eq:IL_med} & 162,8~mA & 165,9~mA & $+1{,}9$\,\% \\ \hline
+        $\Delta I_L$ & \eqref{eq:dIL} & 370,0~mA & 384,4~mA & $+3{,}9$\,\% \\ \hline
+        $\Delta V_{C1}$ & \eqref{eq:dVC1} & 108,3~mV & 107,7~mV & $-0{,}6$\,\% \\ \hline
+        $\Delta V_{out}$ & \eqref{eq:dVout} & 48,0~mV & 33,9~mV & $-29{,}4$\,\% \\ \hline
+    \end{tabular}
+\end{table}
+
+Nos valores teóricos de $I_{L,med}$ e $\Delta V_{C1}$ usou-se a corrente de saída medida ($I_{out} = 244{,}2$~mA) e a
+corrente média na bobina medida, respetivamente.
+
+A corrente média na bobina ($+1{,}9$\,\%), o seu \textit{ripple} ($+3{,}9$\,\%) e a variação da tensão em $C_1$
+($-0{,}6$\,\%) concordam bem com a teoria. Isto valida a relação $I_{out} = (1+D)\,I_L$, obtida pelo balanço de carga
+em $C_1$, e a expressão da corrente na bobina.
+
+A tensão de saída é 8,4\,\% inferior ao valor ideal e 5,7\,\% inferior ao valor previsto com $R_{on}$. A diferença
+resulta sobretudo da hipótese $V_{C1} \approx V_{out}$: a tensão média em $C_1$ medida é de 689,1~mV, cerca de 79~mV
+acima de $V_{out}$. Como $C_1$ descarrega para a saída através de dois interruptores, com
+$\tau \approx 2R_{on}C_1 \approx 0{,}38$~ns, e $T_1 = 1{,}11$~ns, as tensões não chegam a igualar-se durante
+$\Phi_1$. Em $\Phi_2$ o nó $A$ fica então a $V_{out} + V_{C1} > 2V_{out}$, a tensão aplicada à bobina é menor do que o
+previsto, e o balanço volt-segundo é satisfeito com uma tensão de saída mais baixa.
+
+O \textit{ripple} da tensão de saída é 29\,\% inferior ao previsto por~\eqref{eq:dVout}, o que era de esperar porque a
+expressão despreza o \textit{ripple} da corrente na bobina. Neste caso $\Delta I_L = 384$~mA é superior a
+$I_{L,med} = 166$~mA. Em parte de $\Phi_1$ a bobina entrega mais corrente do que a carga consome, o que atenua a
+descida da tensão de saída.
+
+Nestas condições, a potência na carga é de 149,1~mW e a potência fornecida pela fonte é de 165,9~mW, o que corresponde
+a uma eficiência de 89,9\,\%. A distribuição das perdas é apresentada na Tabela~\ref{tab:perdas}.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribuição das perdas ($D = 0{,}5$, $R_{on} = 112$~m$\Omega$, $R_L = 0$).}
+    \label{tab:perdas}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Origem} & \textbf{Potência} & \textbf{Fração das perdas} \\ \hline
+        Interruptor $\Phi_1$ (nó $A$ $\rightarrow$ saída) & 6,65~mW & 40\,\% \\ \hline
+        Interruptor $\Phi_1$ ($C_1$ $\rightarrow$ massa) & 3,74~mW & 22\,\% \\ \hline
+        Interruptor $\Phi_2$ & 2,28~mW & 14\,\% \\ \hline
+        Redistribuição de carga e capacidades parasitas & 4,06~mW & 24\,\% \\ \hline
+        \textbf{Total} & \textbf{16,73~mW} & \textbf{100\,\%} \\ \hline
+    \end{tabular}
+\end{table}
+
+As perdas nos interruptores, calculadas como $R_{on}\,I_{rms}^2$, representam 76\,\% do total. O interruptor que liga o
+nó $A$ à saída é o que mais dissipa, porque conduz durante $\Phi_1$ a corrente da bobina e a descarga de $C_1$. O
+restante corresponde à redistribuição de carga entre $C_1$ e $C_{out}$ e à carga e descarga das capacidades parasitas.
+
+% TODO: simulação com R_on = 1 mOhm (caso ideal):
+%  - confirmar V_out ~ 666,7 mV (erro < 2 %) e V_C1,med ~ V_out
+%  - acrescentar uma coluna "Simulado (ideal)" à Tabela tab:comparacao
+
+% ----------------------------------------------
+\subsubsection{Variação do \textit{duty-cycle}}
+\label{sec:varrimento_D}
+% TODO (alínea d, Figs. 5 e 8 do artigo): varrimento D = 0,1 ... 0,9 (ideal e com R_on = 112 mOhm)
+%  - V_out(D) simulado vs. V_IN/(1+D)
+%  - Fig. equivalente à Fig. 5: ripple normalizado Delta I_L / (V_IN T_clk / 4L) vs. VCR,
+%    simulado + teórico (eq:dIL_vcr) + buck teórico 4 VCR (1-VCR)
+%  - Fig. equivalente à Fig. 8: I_L,med vs. VCR, simulado + teórico (eq:IL_med) + buck (I_L = I_out)
+%  - comparar com o artigo (SIC: ~0,125 A em VCR = 0,5 e ~0,24 A em VCR = 0,7)
+%
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\linewidth]{IMAGENS/fig5_ripple_IL.png}
+%     \caption{\textit{Ripple} normalizado da corrente na bobina em função de $VCR$.}
+%     \label{fig:fig5}
+% \end{figure}
+%
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\linewidth]{IMAGENS/fig8_IL_med.png}
+%     \caption{Corrente média na bobina em função de $VCR$.}
+%     \label{fig:fig8}
+% \end{figure}
+
+
+% ----------------------------------------------
+\subsection{Projeto do controlador}
+\label{sec:controlador}
+
+Nas simulações anteriores o conversor funciona em malha aberta: o \textit{duty-cycle} é imposto pelas fontes de
+impulsos, e a tensão de saída depende das perdas e da carga, como mostra~\eqref{eq:vout_ron_rl}. O controlador fecha a
+malha: compara a tensão de saída com uma tensão de referência $V_{ref}$ e ajusta o \textit{duty-cycle} até que o valor
+médio de $V_{out}$ seja igual a $V_{ref}$. Gera também as duas fases não sobrepostas que comandam os interruptores. A
+estrutura usada, semelhante à do controlador do artigo~\cite{tang2021}, é apresentada em seguida.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{IMAGENS/controlador_completo.png}
+    \caption{Controlador: amplificador de erro, comparador com rampa e gerador de fases não sobrepostas com portas
+    NAND de realimentação cruzada.}
+    \label{fig:controlador_diagrama}
+\end{figure}
+
+O controlador da Fig.~\ref{fig:controlador_diagrama} é constituído por três blocos.
+
+\paragraph{Amplificador de erro.}
+É implementado por uma fonte de corrente controlada por tensão (VCCS) de transcondutância $g_m$. Esta injeta a
+corrente $g_m(V_{ref} - V_{out})$ no nó $V_{erro}$, carregado por $R_o$ em paralelo com $C_o$. A função de
+transferência é
+\begin{equation}
+    A(s) = \frac{V_{erro}}{V_{ref} - V_{out}} = \frac{g_m R_o}{1 + s\,C_o R_o},
+    \qquad A_0 = g_m R_o,
+    \qquad f_p = \frac{1}{2\pi R_o C_o},
+    \qquad GBW \approx \frac{g_m}{2\pi C_o}.
+    \label{eq:A_erro}
+\end{equation}
+Comporta-se como um integrador com ganho DC finito $A_0$. Como $V_{erro}$ tem de assumir em regime permanente o valor
+que produz o \textit{duty-cycle} necessário, o ganho finito deixa um pequeno erro estático
+$V_{ref} - V_{out} = V_{erro}/A_0$.
+
+\paragraph{Modulador PWM.}
+Uma fonte de tensão controlada por tensão (VCVS) de ganho elevado ($10^4$), com a saída limitada entre 0 e 1~V,
+funciona como comparador entre $V_{erro}$ e uma rampa (dente de serra) de 0 a 1~V à frequência $f_{sw}$. A saída do
+comparador está no nível alto enquanto a rampa é inferior a $V_{erro}$. Obtém-se assim um sinal PWM cujo
+\textit{duty-cycle} é numericamente igual a $V_{erro}$, em volts.
+
+\paragraph{Gerador de fases não sobrepostas.}
+A partir do sinal PWM gera as fases $\Phi_1$ e $\Phi_2$, garantindo que nunca estão ativas em simultâneo. Entre o fim
+de uma fase e o início da outra há um tempo morto em que todos os interruptores estão abertos. Sem ele, durante as
+transições os interruptores de $\Phi_1$ e $\Phi_2$ podiam conduzir ao mesmo tempo, e o interruptor de $\Phi_2$, em
+conjunto com o de $\Phi_1$ que liga $C_1$ à massa, punha a saída em curto-circuito. É implementado com duas portas
+NAND com realimentação cruzada, como se vê na parte direita da Fig.~\ref{fig:controlador_diagrama}.
+
+A primeira porta NAND recebe o sinal PWM e a segunda o seu complemento.
+Cada porta recebe ainda a saída da outra, $\overline{\Phi_2}$ e $\overline{\Phi_1}$ respetivamente. Os inversores de
+saída repõem a polaridade e funcionam como \textit{buffers} de comando dos interruptores. As fases resultantes são
+\begin{equation}
+    \Phi_1 = \mathrm{PWM}\cdot\overline{\Phi_2}, \qquad \Phi_2 = \overline{\mathrm{PWM}}\cdot\overline{\Phi_1},
+\end{equation}
+pelo que uma fase só pode subir depois de a outra ter descido. Por exemplo, quando o PWM desce, $\overline{\Phi_1}$
+sobe após o atraso da primeira NAND. Só então a segunda NAND, que já tem $\overline{\mathrm{PWM}}$ no nível alto, muda
+de estado e $\Phi_2$ sobe. O tempo morto entre a descida de uma fase e a subida da outra é assim da ordem do atraso de
+propagação de uma porta NAND. Se for necessário aumentá-lo, acrescentam-se pares de inversores nos ramos de
+realimentação.
+% TODO: indicar as portas usadas no Cadence (ex.: ahdlLib) e o atraso/tempo morto obtido em simulação
+
+\paragraph{Polaridade da malha.}
+Se $V_{out} < V_{ref}$, $V_{erro}$ aumenta e o \textit{duty-cycle} do sinal PWM aumenta. Para que a realimentação seja
+negativa, a tensão de saída tem de subir nessa situação. De~\eqref{eq:vout_ideal}, $V_{out}$ aumenta quando a duração
+de $\Phi_2$ diminui, ou seja quando $\Phi_1$ dura mais. Por isso o sinal PWM (não invertido) comanda a fase $\Phi_1$, e
+\begin{equation}
+    D = \frac{T_2}{T_{clk}} = 1 - \frac{V_{erro}}{V_R},
+\end{equation}
+em que $V_R = 1$~V é a amplitude da rampa.
+
+\paragraph{Estabilidade.}
+O ganho de pequenos sinais do conversor em relação a $V_{erro}$ obtém-se derivando~\eqref{eq:vout_ideal}:
+\begin{equation}
+    \frac{\partial V_{out}}{\partial V_{erro}} = \frac{1}{V_R}\,\frac{V_{IN}}{(1+D)^2},
+\end{equation}
+que vale cerca de 0,44 para $D = 0{,}5$. O ganho de malha é então
+\begin{equation}
+    T(s) \approx A(s)\cdot\frac{V_{IN}}{V_R\,(1+D)^2},
+\end{equation}
+e a frequência de ganho unitário da malha é aproximadamente $0{,}44\,GBW$. O filtro de saída tem uma ressonância em
+$f_0 = 1/(2\pi\sqrt{L_1 C_{out}}) \approx 90$~MHz. Para que a malha seja estável, o cruzamento deve ficar bem abaixo
+de $f_0$ e de $f_{sw} = 450$~MHz, pelo que se escolheu $GBW$ entre 1 e 10~MHz. Nessa zona o amplificador de erro
+comporta-se como um integrador e domina a dinâmica da malha.
+
+\paragraph{Dimensionamento.}
+Os valores escolhidos são apresentados na Tabela~\ref{tab:controlador}.
+% TODO: confirmar os valores efetivamente usados no Cadence
+
+\begin{table}[H]
+    \centering
+    \caption{Parâmetros do controlador.}
+    \label{tab:controlador}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Parâmetro} & \textbf{Valor} & \textbf{Resultado} \\ \hline
+        Transcondutância $g_m$ & 1~mS & \\ \hline
+        Resistência de saída $R_o$ & 100~k$\Omega$ & $A_0 = g_m R_o = 100$ (40~dB) \\ \hline
+        Capacidade $C_o$ & 160~pF & $GBW \approx 1$~MHz, $f_p \approx 10$~kHz \\ \hline
+        Ganho do comparador & $10^4$, saída 0--1~V & \\ \hline
+        Rampa & 0--1~V, 450~MHz & \\ \hline
+    \end{tabular}
+\end{table}
+
+Com $A_0 = 100$ e $V_{erro} \approx 0{,}5$~V, o erro estático previsto é de cerca de 5~mV. A constante de tempo da
+malha, da ordem de $1/(2\pi\cdot 0{,}44\cdot GBW)$, implica um tempo de estabelecimento de alguns microssegundos, pelo
+que a simulação do circuito completo tem de ser mais longa do que em malha aberta.
+
+O esquemático do controlador implementado no Cadence é apresentado em seguida.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{IMAGENS/controlador_esquematico.png}
+    \caption{Esquemático do controlador no Cadence.}
+    \label{fig:controlador_esquematico}
+\end{figure}
+
+% TODO: descrever a Fig. fig:controlador_esquematico (componentes da analogLib/ahdlLib usados, ligações ao testbench:
+%       as fontes VP1/VP2 são substituídas pelas saídas do controlador e V_out é realimentado)
+
+% ----------------------------------------------
+\subsection{Simulação do circuito completo}
+\label{sec:sim_completo}
+% TODO (alínea f):
+%  - regulação: V_out = V_ref para diferentes R_load
+%  - efeito da capacidade parasita da placa inferior de C1 (0 e 2% de C1 = 34 pF)
+%  - eficiência em função de V_out (variando V_ref) -> figura equivalente à Fig. 12 do artigo
+%  - distribuição das perdas (interruptores, bobina, redistribuição de carga)
+
+% ----------------------------------------------
+\subsection{Dimensionamento dos transístores}
+\label{sec:transistores}
+% TODO (alínea g):
+%  - escolha NMOS/PMOS para cada interruptor e respetivas tensões de gate
+%  - dimensionamento de W para R_on ~ 112 mOhm, compromisso condução vs. comutação
+%  - repetir as simulações anteriores
+%  - verificar que V_GS, V_DS e V_GD não excedem o máximo da tecnologia
+
+% ----------------------------------------------
+% \subsection{Bobina real da tecnologia (opcional)}
+% \label{sec:bobina_real}
+% TODO (alínea h, opcional)

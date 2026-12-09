@@ -1,0 +1,45 @@
+% ==============================================
+% SECÇÃO: INTRODUÇÃO
+% ==============================================
+\section{Introdução}
+\label{sec:introducao}
+
+Os sistemas integrados atuais precisam de várias tensões de alimentação, geralmente inferiores à tensão disponível,
+e de as fornecer com elevada eficiência. Os reguladores lineares baixam a tensão dissipando a diferença em calor,
+pelo que a sua eficiência diminui com a razão de conversão. Os conversores comutados usam apenas interruptores e
+elementos que armazenam energia (bobinas e condensadores) e conseguem eficiências muito superiores. Num circuito
+totalmente integrado, porém, as bobinas têm indutâncias baixas e resistências série elevadas, e a perda na bobina
+torna-se um dos fatores que mais limitam a eficiência.
+
+O conversor \textit{Switched-Inductor-Capacitor} (SIC) proposto por Tang \textit{et al.}~\cite{tang2021} combina uma
+bobina com um condensador comutado (\textit{flying capacitor}) para reduzir a corrente e o \textit{ripple} na bobina
+face a um conversor \textit{buck} convencional. Obtém uma tensão de saída entre $V_{DD}/2$ e $V_{DD}$, ajustada
+continuamente através do \textit{duty-cycle} dos sinais de comando dos interruptores.
+
+Neste trabalho analisa-se, dimensiona-se e simula-se este conversor, cujo circuito é apresentado em seguida.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{IMAGENS/SIC_DC_DC.jpg}
+    \caption{Conversor DC-DC SIC (\textit{Switched-Inductor-Capacitor}) abaixador.}
+    \label{fig:SIC_DC_DC}
+\end{figure}
+
+O circuito da Fig.~\ref{fig:SIC_DC_DC} é constituído pela bobina $L_1$, ligada à fonte $V_{DD}$, pelo condensador
+comutado $C_1$, pelo condensador de saída $C_{out}$ e pela carga $R_{LOAD}$. Três interruptores são comandados por duas
+fases não sobrepostas, $\Phi_1$ e $\Phi_2$. Durante $\Phi_1$, a bobina liga-se diretamente à saída e $C_1$ fica em
+paralelo com $C_{out}$. Durante $\Phi_2$, $C_1$ fica em série entre a bobina e a saída. Alternando entre as duas fases,
+a tensão aplicada à bobina muda de sinal em cada período. A tensão de saída fica assim definida pela fração do período
+em que o circuito permanece em cada fase.
+
+O trabalho organiza-se da seguinte forma:
+\begin{itemize}
+    \item análise teórica do conversor ideal em regime permanente, com a dedução da tensão de saída em função do
+    \textit{duty-cycle}, da corrente na bobina e do \textit{ripple} da tensão de saída;
+    \item simulação do conversor com interruptores ideais e com os valores de dimensionamento do
+    artigo~\cite{tang2021}, para validar as expressões obtidas e reproduzir os resultados equivalentes aos do artigo;
+    \item projeto de um controlador que gera as fases não sobrepostas e ajusta o \textit{duty-cycle} para regular
+    a tensão de saída para um valor de referência $V_{ref}$;
+    \item simulação do circuito completo para diferentes cargas e capacidades parasitas, e avaliação da eficiência;
+    \item dimensionamento dos transístores que implementam os interruptores.
+\end{itemize}
