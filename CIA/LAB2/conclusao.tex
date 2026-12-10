@@ -3,3 +3,34 @@
 % ==============================================
 \section{Conclusão}
 \label{sec:conclusao}
+
+Neste trabalho analisou-se, dimensionou-se e simulou-se um conversor DC-DC redutor SIC (\textit{switched-inductor
+capacitor}) baseado no artigo~\cite{tang2021}, em tecnologia TSMC 65~nm.
+
+A análise teórica mostrou que a tensão de saída ideal é $V_{out} = V_{IN}/(1+D)$, que a corrente média na bobina é
+$I_{out}/(1+D)$, inferior à de um conversor \textit{buck}, e que o \textit{ripple} da corrente na bobina se anula
+nos extremos da gama de conversão. As simulações com interruptores quase ideais validaram estas expressões, com
+erros inferiores a 2,5\,\% na tensão de saída e de 0,6\,\% na corrente média na bobina. Com as perdas do artigo
+($R_{on} = 112$~m$\Omega$, $R_L = 590$~m$\Omega$), a tensão de saída desce 16 a 23\,\% em relação ao valor ideal, o que
+é bem explicado pela expressão com perdas para valores de $D$ baixos a médios. A eficiência fica perto de 80\,\%, e as
+perdas são dominadas pela resistência da bobina. As figuras equivalentes às Figs.~5 e~8 do artigo confirmaram as
+vantagens do SIC face ao \textit{buck}: menor \textit{ripple} e menor corrente média na bobina.
+
+O controlador, com amplificador de erro de transcondutância, comparador com rampa e gerador de fases não sobrepostas,
+regula a tensão de saída com um erro estático próximo do previsto ($V_{erro}/A_0 \approx 4$ a 7~mV) para cargas entre
+1,5 e 5~$\Omega$, e estabiliza em menos de 1~$\mu$s. A gama de regulação vai até cerca de 0,78~V, acima da qual o
+conversor deixa de comutar. Uma capacidade parasita de 2\,\% de $C_1$ na placa inferior reduz a eficiência em 5 a 7
+pontos percentuais, com um efeito que cresce com a tensão de saída, como no artigo.
+
+Com transístores NMOS \textit{core} dimensionados para $R_{on} \approx 112$~m$\Omega$, o conversor mantém a regulação e
+uma eficiência de 79\,\%, que desce para 72\,\% quando se inclui a potência de comando das gates (19,3~mW). As tensões
+dreno--fonte ficam abaixo de 1~V, mas as tensões gate--dreno e gate--substrato de $S_1$ e $S_2$ chegam a 1,6~V,
+acima do limite dos dispositivos \textit{core}. Para uma implementação fiável, estes interruptores teriam de usar
+dispositivos de óxido grosso, ou \textit{drivers} com \textit{bootstrap} referidos à sua fonte, que também evitariam a
+descida da eficiência com $V_{out}$ observada com o comando de tensão fixa.
+
+Por fim, substituindo a bobina ideal por uma espiral integrada da tecnologia (\texttt{spiral\_std\_mu\_z},
+0,98~nH e 417~m$\Omega$ a 450~MHz, $Q = 6{,}6$), o conversor mantém a regulação, as perdas na bobina descem 37\,\% e
+a eficiência sobe para 82,9\,\% (74,5\,\% incluindo a potência de comando das gates), sem alterar as tensões máximas
+nos transístores.
+

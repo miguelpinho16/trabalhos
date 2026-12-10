@@ -1251,7 +1251,126 @@ pesa mais quando a potência de saída é baixa, e por isso a eficiência real �
 
 % ----------------------------------------------
 \subsection{Bobina real da tecnologia}
-% \label{sec:bobina_real}
+\label{sec:bobina_real}
 
-A alínea opcional h), substituir a bobina ideal com $R_L = 590$~m$\Omega$ por uma bobina real da tecnologia, não foi
-realizada.
+Por fim, a bobina ideal com $R_L = 590$~m$\Omega$ foi substituída por uma bobina integrada da tecnologia. Usou-se a
+espiral \texttt{spiral\_std\_mu\_z} da biblioteca \texttt{tsmcN65}: uma espiral normal (não simétrica), de dois
+terminais, feita nos metais grossos de topo, que são os de menor resistência. Tem um terceiro terminal, de substrato,
+ligado à massa. A geometria foi escolhida para obter cerca de 1~nH a 450~MHz: 2 voltas, pista de 30~$\mu$m, raio
+interior de 60~$\mu$m e espaçamento de 2~$\mu$m, o que ocupa uma área de $384 \times 400~\mu\text{m}^2$.
+
+\subsubsection{Caracterização da bobina}
+\label{sec:carac_bobina}
+
+A bobina foi caracterizada isoladamente com uma análise AC: um terminal é excitado por uma fonte de corrente AC de
+amplitude 1~A e o outro terminal e o substrato são ligados à massa. A tensão no terminal excitado é então numericamente
+igual à impedância $Z$ da bobina, de onde se obtêm
+\begin{equation}
+    L = \frac{\mathrm{Im}(Z)}{2\pi f}, \qquad R = \mathrm{Re}(Z), \qquad Q = \frac{\mathrm{Im}(Z)}{\mathrm{Re}(Z)}.
+\end{equation}
+Os valores a 450~MHz são comparados na Tabela~\ref{tab:bobina_real} com os da bobina usada nas secções anteriores.
+
+\begin{table}[H]
+    \centering
+    \caption{Bobina ideal com resistência série e bobina da tecnologia, a 450~MHz.}
+    \label{tab:bobina_real}
+    \begin{tabular}{lcc}
+        \toprule
+        Grandeza & Bobina ideal + $R_L$~\cite{tang2021} & \texttt{spiral\_std\_mu\_z} \\
+        \midrule
+        $L$ & 1~nH & 0,980~nH \\
+        $R$ & 590~m$\Omega$ & 417~m$\Omega$ \\
+        $Q = 2\pi f L/R$ & 4,8 & 6,6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+A espiral tem praticamente a mesma indutância que a bobina do artigo e uma resistência 29\,\% menor a 450~MHz. Ao
+contrário da bobina ideal, a sua resistência varia com a frequência, devido ao efeito pelicular e às perdas no
+substrato, e é menor para a componente contínua da corrente do que a 450~MHz.
+
+\subsubsection{Simulação do conversor com a bobina real}
+\label{sec:sim_bobina_real}
+
+O circuito completo com transístores da secção~\ref{sec:sim_transistores} foi simulado com a espiral no lugar de
+$L_1$, nas mesmas condições ($V_{ref} = 0{,}6$~V, $R_{load} = 2{,}5~\Omega$, $C_{par} = 1$~pF) e com $R_L = 0$, porque
+as perdas passam a estar incluídas no modelo da espiral. As perdas na bobina passaram a ser calculadas pela potência
+média que ela absorve, $P_L = \langle (V_{IN} - v_A)\,i_L \rangle$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGENS/conv4_graficos_corrida1_vout_verro.png}
+    \caption{Arranque do conversor com a bobina real: $V_{out}$ (vermelho) e $V_{erro}$ (azul) ($V_{ref} = 0{,}6$~V,
+    $R_{load} = 2{,}5~\Omega$).}
+    \label{fig:br_arranque}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGENS/conv4_graficos_corrida1_il.png}
+    \caption{Corrente na bobina real em regime permanente.}
+    \label{fig:br_il}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{IMAGENS/conv4_graficos_corrida1_va_vn_vout.png}
+    \caption{Tensões nos nós $A$, $N$ e na saída com a bobina real.}
+    \label{fig:br_nos}
+\end{figure}
+
+O conversor continua a regular a saída (Fig.~\ref{fig:br_arranque}): $V_{out}$ aproxima-se de $V_{ref}$ ao fim de
+cerca de 1,2~$\mu$s e fica 7~mV abaixo, próximo do erro estático previsto. A corrente na bobina
+(Fig.~\ref{fig:br_il}) mantém a forma triangular, e as tensões nos nós internos (Fig.~\ref{fig:br_nos}) são iguais às
+obtidas com a bobina ideal (Fig.~\ref{fig:transistores_formas}c). A Tabela~\ref{tab:br_comparacao} compara os
+resultados com os da secção~\ref{sec:sim_transistores}.
+
+\begin{table}[H]
+    \centering
+    \caption{Circuito completo com transístores: bobina ideal com $R_L$ e bobina real ($V_{ref} = 0{,}6$~V,
+    $R_{load} = 2{,}5~\Omega$, $C_{par} = 1$~pF).}
+    \label{tab:br_comparacao}
+    \begin{tabular}{lcc}
+        \toprule
+        Grandeza & Bobina ideal + $R_L$ & Bobina real \\
+        \midrule
+        $V_{out,med}$ & 592,4~mV & 593,0~mV \\
+        Erro $V_{ref} - V_{out,med}$ & 7,6~mV & 7,0~mV \\
+        $1 - V_{erro}$ & 0,483 & 0,499 \\
+        $\Delta V_{out}$ (na janela de medida) & 31,1~mV & 63,0~mV \\
+        $I_{L,med}$ & 177~mA & 170~mA \\
+        $\Delta I_L$ (na janela de medida) & 359~mA & 473~mA \\
+        $P_{in}$ / $P_{out}$ & 177,0 / 140,4~mW & 169,7 / 140,7~mW \\
+        $P_L$ & 25,1~mW & 15,7~mW \\
+        $P_{gate}$ & 19,3~mW & 19,3~mW \\
+        $\eta$ / $\eta_{real}$ & 79,4 / 71,6\,\% & 82,9 / 74,5\,\% \\
+        \midrule
+        $V_{GS}$ máximo ($S_1$ / $S_2$ / $S_3$) & 1,03 / 1,03 / 1,00~V & 1,05 / 1,05 / 1,00~V \\
+        $V_{GD}$ máximo ($S_1$ / $S_2$) & 1,30 / 1,39~V & 1,35 / 1,39~V \\
+        $V_{DS}$ máximo ($S_1$ / $S_2$ / $S_3$) & 0,71 / 0,87 / 0,64~V & 0,74 / 0,88 / 0,65~V \\
+        $V_{A,max}$ & 1,30~V & 1,35~V \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Perdas e eficiência.}
+Com a bobina real, as perdas na bobina descem de 25,1 para 15,7~mW (menos 37\,\%), e a eficiência sobe 3,5 pontos
+percentuais, para 82,9\,\% (74,5\,\% incluindo a potência de comando das gates). A redução das perdas é maior do que a
+redução de 29\,\% da resistência a 450~MHz. Isto sugere que a componente contínua da corrente, que é a maior parte de
+$I_{L,rms}$, vê uma resistência ainda menor do que a medida a 450~MHz. A bobina continua a ser, a par da potência de comando das gates, uma das
+maiores fontes de perdas do conversor.
+
+\paragraph{\textit{Ripple}.}
+O \textit{ripple} pico a pico medido na janela de 100 períodos aumenta, tanto na corrente da bobina (de 359 para
+473~mA) como na tensão de saída (de 31 para 63~mV). A indutância é a mesma (Tabela~\ref{tab:bobina_real}), pelo que
+este aumento não se deve à bobina ser menor. Na Fig.~\ref{fig:br_il} vê-se que a variação da corrente em cada período
+é de cerca de 380~mA, apenas um pouco superior à obtida com a bobina ideal. Este pequeno aumento é coerente com a menor
+queda de tensão na resistência da bobina, que deixa uma tensão maior aplicada à indutância durante $\Phi_1$. A maior
+parte da diferença vem de os máximos e mínimos variarem de período para período, pelos saltos do \textit{duty-cycle}
+descritos na secção~\ref{sec:malha_fechada}: a medida pico a pico na janela inclui esta variação e não apenas o
+\textit{ripple} de um período. Pela mesma razão, nalguns períodos a corrente chega a ficar ligeiramente negativa.
+
+\paragraph{Tensões máximas.}
+As tensões máximas nos transístores praticamente não se alteram (Tabela~\ref{tab:br_comparacao}). As conclusões da
+secção~\ref{sec:transistores_vref} mantêm-se: $V_{DS}$ fica abaixo de 1~V, mas $V_{GD}$ e $V_{GB}$ de $S_1$ e $S_2$
+ultrapassam o limite dos dispositivos \textit{core}.

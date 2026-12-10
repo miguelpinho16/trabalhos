@@ -37,6 +37,11 @@
 \contentsline {paragraph}{Tensões máximas.}{22}{paragraph*.54}%
 \contentsline {paragraph}{Eficiência.}{23}{paragraph*.55}%
 \contentsline {subsection}{\numberline {2.6}Bobina real da tecnologia}{23}{subsection.2.6}%
-\contentsline {section}{\numberline {3}Conclusão}{24}{section.3}%
-\contentsline {section}{Refer\^encias}{25}{section.3}%
+\contentsline {subsubsection}{\numberline {2.6.1}Caracterização da bobina}{23}{subsubsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.2}Simulação do conversor com a bobina real}{23}{subsubsection.2.6.2}%
+\contentsline {paragraph}{Perdas e eficiência.}{25}{paragraph*.61}%
+\contentsline {paragraph}{\textit {Ripple}.}{25}{paragraph*.62}%
+\contentsline {paragraph}{Tensões máximas.}{25}{paragraph*.63}%
+\contentsline {section}{\numberline {3}Conclusão}{26}{section.3}%
+\contentsline {section}{Refer\^encias}{27}{section.3}%
 \contentsfinish 
