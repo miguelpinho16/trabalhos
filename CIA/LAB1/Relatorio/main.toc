@@ -44,18 +44,27 @@
 \contentsline {paragraph}{Par de entrada.}{22}{paragraph*.55}%
 \contentsline {paragraph}{Especificações no tempo.}{22}{paragraph*.57}%
 \contentsline {paragraph}{Redução final do consumo.}{22}{paragraph*.58}%
-\contentsline {paragraph}{Ponto final.}{23}{paragraph*.59}%
-\contentsline {subsection}{\numberline {2.5}Circuito final}{24}{subsection.2.5}%
-\contentsline {subsubsection}{\numberline {2.5.1}Ponto de funcionamento}{24}{subsubsection.2.5.1}%
-\contentsline {subsubsection}{\numberline {2.5.2}Resposta em frequência em malha aberta}{25}{subsubsection.2.5.2}%
-\contentsline {subsection}{\numberline {2.6}Impedância de saída}{26}{subsection.2.6}%
-\contentsline {subsubsection}{\numberline {2.6.1}Análise teórica}{26}{subsubsection.2.6.1}%
-\contentsline {subsubsection}{\numberline {2.6.2}Simulação}{27}{subsubsection.2.6.2}%
-\contentsline {subsection}{\numberline {2.7}Ruído e PSRR}{27}{subsection.2.7}%
-\contentsline {subsubsection}{\numberline {2.7.1}Ruído de saída}{27}{subsubsection.2.7.1}%
-\contentsline {subsubsection}{\numberline {2.7.2}PSRR$^+$}{28}{subsubsection.2.7.2}%
-\contentsline {subsection}{\numberline {2.8}Funcionamento no tempo}{29}{subsection.2.8}%
-\contentsline {subsection}{\numberline {2.9}Resumo do desempenho}{32}{subsection.2.9}%
-\contentsline {section}{\numberline {3}Conclusões}{34}{section.3}%
-\contentsline {section}{Refer\^encias}{35}{section*.76}%
+\contentsline {paragraph}{Evolução do projeto.}{23}{paragraph*.59}%
+\contentsline {subsection}{\numberline {2.5}Circuito de polarização}{23}{subsection.2.5}%
+\contentsline {paragraph}{Linhas de gate.}{24}{paragraph*.62}%
+\contentsline {paragraph}{Fontes $I_{extra}$.}{24}{paragraph*.63}%
+\contentsline {paragraph}{Tensão $V_{BP,c}$.}{24}{paragraph*.64}%
+\contentsline {paragraph}{Fontes $I_{B1}$ e $I_{B11}$.}{24}{paragraph*.65}%
+\contentsline {paragraph}{Tensão $V_{B3}$.}{24}{paragraph*.66}%
+\contentsline {paragraph}{Precisão das cópias.}{25}{paragraph*.68}%
+\contentsline {paragraph}{Consumo da polarização e melhoria possível.}{25}{paragraph*.70}%
+\contentsline {subsection}{\numberline {2.6}Circuito final}{25}{subsection.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.1}Ponto de funcionamento}{25}{subsubsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.2}Resposta em frequência em malha aberta}{28}{subsubsection.2.6.2}%
+\contentsline {subsubsection}{\numberline {2.6.3}Efeito da substituição das fontes ideais}{29}{subsubsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.7}Impedância de saída}{30}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}Análise teórica}{30}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}Simulação}{30}{subsubsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.8}Ruído e PSRR}{31}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}Ruído de saída}{31}{subsubsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.2}PSRR$^+$}{32}{subsubsection.2.8.2}%
+\contentsline {subsection}{\numberline {2.9}Funcionamento no tempo}{33}{subsection.2.9}%
+\contentsline {subsection}{\numberline {2.10}Resumo do desempenho}{35}{subsection.2.10}%
+\contentsline {section}{\numberline {3}Conclusões}{37}{section.3}%
+\contentsline {section}{Refer\^encias}{39}{section*.89}%
 \contentsfinish 

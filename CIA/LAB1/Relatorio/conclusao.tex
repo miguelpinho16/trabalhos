@@ -5,10 +5,11 @@
 \label{sec:conclusoes}
 
 Neste trabalho dimensionou-se um buffer de referência de 1,1~V para um DAC capacitivo a 250~MHz, formado por um seguidor
-de saída $M_{11}$, uma réplica $M_1$ e um amplificador de dois andares com compensação indireta através da cascode. O
-circuito final cumpre todas as especificações nominais: $A_0 = 63{,}1$~dB, $GBW = 107{,}9$~MHz, $PM = 66{,}5^\circ$, uma
-queda máxima de 48,3~mV e um erro de \textit{settling} de 0,015\%, com 1,00~mA no amplificador e uma figura de mérito de
-$1{,}54\times10^3$~V$^{-1}$.
+de saída $M_{11}$, uma réplica $M_1$ e um amplificador de dois andares com compensação indireta através da cascode. Todas as
+fontes ideais foram substituídas por um circuito de polarização com transístores, derivado de uma única corrente de
+referência de 50~$\mu$A. O circuito final cumpre todas as especificações nominais: $A_0 = 63{,}7$~dB, $GBW = 113{,}7$~MHz,
+$PM = 62{,}1^\circ$, uma queda máxima de 48,0~mV e um erro de \textit{settling} de 0,011\%, com 1,14~mA no amplificador
+(incluindo a polarização) e uma figura de mérito de $1{,}52\times10^3$~V$^{-1}$.
 
 A principal conclusão do trabalho diz respeito aos diferentes níveis de modelo usados. As expressões aproximadas,
 obtidas a partir de um modelo de três nós, foram essenciais para o dimensionamento, porque mostram de forma direta que
@@ -23,7 +24,7 @@ aproximado serve para dimensionar e o modelo exato para compreender as diferenç
 estabilidade.
 Pela mesma razão, no circuito final os polos não dominantes calculados pelas expressões aproximadas não
 cumprem os critérios de $2{,}5\,GBW$ e $4\,GBW$ usados no dimensionamento e, ainda assim, a margem de fase simulada
-($66{,}5^\circ$) cumpre a especificação. Estes critérios foram úteis como ponto de partida para escolher os transístores,
+($62{,}1^\circ$) cumpre a especificação. Estes critérios foram úteis como ponto de partida para escolher os transístores,
 mas, por assentarem em polos reais e bem separados, são apenas uma aproximação: o critério que conta é a margem de fase
 medida na simulação.
 
@@ -32,21 +33,37 @@ pela corrente do segundo andar, mas pela razão $\alpha = C_C/C_3$: aumentar $M_
 margem de fase, enquanto a correção de $C_P$ para $10\,C_{gs11}$ e o ajuste de $C_C$ a resolveram. Verificou-se ainda que
 os graus de liberdade sem custo de corrente, como os multiplicadores dos transístores com a corrente fixa, devem ser
 explorados antes de aumentar o consumo, já que alteram o $g_m/I_D$ e as capacidades sem custo para o FOM. Seguindo esta
-ordem, o consumo do amplificador passou de cerca de 4~mA no dimensionamento inicial para 1~mA no circuito final.
+ordem, o consumo do núcleo do amplificador passou de cerca de 4~mA no dimensionamento inicial para 1~mA.
+
+A substituição das fontes ideais mostrou que um circuito de polarização não é apenas um conjunto de correntes DC. As
+fontes $I_{extra}$ e as fontes dos seguidores precisaram de cascode: as primeiras para não baixar o ganho do primeiro andar
+e para que as duas correntes fossem iguais apesar de os nós $net5$ e $V_x$ terem tensões diferentes (erro de cópia de
+0,2\%, contra 4 a 6\% nas cópias sem cascode); as segundas para garantir $I_{B1} = I_{B11}$ e, assim, $V_{out} = V_{outR}$.
+A tensão $V_{B3}$ teve de ser gerada com um díodo de baixa tensão (\textit{wide-swing}), porque a janela admissível
+(0,76 a 1,05~V) não comporta dois díodos em série. Mais importante, o nó $V_{B3}$ gerado tem impedância finita: quando
+polarizava também o cascode do segundo andar, acoplava $V_{ctr}$ ao primeiro andar através do $C_{gd}$ de $M_{5C}$, o que
+baixou o GBW para 72~MHz e subiu o erro de \textit{settling} para 5,6\%. A gate de $M_{5C}$ foi ligada a $V_{DD}$ e
+$V_{B3}$ foi desacoplado com 500~fF. No circuito final, a polarização custa 138,8~$\mu$A (+13,7\% de $I_{VDD}$) e cerca de
+$4^\circ$ de margem de fase, pelas capacidades que acrescenta em $V_x$, $net5$ e $V_{outR}$, mas o ganho e o GBW subiram
+ligeiramente, pelo que o FOM caiu apenas 1\% (de 1537 para 1522~V$^{-1}$). O ramo que gera $V_{BN,c}$ consome cerca do
+triplo do previsto, e corrigi-lo aumentaria o FOM em cerca de 4\%.
 
 Alguns compromissos só se tornaram visíveis no circuito completo. Reduzir a réplica ($K = 10$) poupa área e corrente, mas
 baixa o polo do nó $V_{outR}$ e custa cerca de $7^\circ$ de margem de fase. O condensador $C_P$ protege $V_{ctr}$ da queda
 provocada pelo $C_{DAC}$, mas faz parte de $C_3$ e afeta a estabilidade. No domínio do tempo, a análise mostrou que o erro
-remanescente no fim do ciclo é de nível e não de velocidade: o erro total face a 1,1~V (0,071\%) é dominado pelo
-\textit{offset} sistemático do amplificador, que não aparece na análise de pequeno sinal e pode ser corrigido com um
-pequeno ajuste da corrente da réplica. A própria forma de medir (o instante de medida e a referência do erro) mostrou-se
-determinante para a interpretação dos resultados.
+remanescente no fim do ciclo é de nível e não de velocidade: o erro total face a 1,1~V (0,054\%) é da mesma ordem do
+\textit{offset} sistemático do amplificador ($-715~\mu$V em DC), que não aparece na análise de pequeno sinal e pode ser
+corrigido com um pequeno ajuste da corrente da réplica. A própria forma de medir (o instante de medida e a referência do
+erro) mostrou-se determinante para a interpretação dos resultados.
 
-Os restantes resultados confirmam a análise teórica: a impedância de saída (84,3~$\Omega$ em DC, com o polo a 178~MHz)
-segue o modelo do seguidor de fonte, o ruído de saída (88,6~$\mu$V$_{rms}$) é dominado pelo ruído branco do amplificador
-e não pelo seguidor, e o PSRR$^+$, de 65,3~dB em DC, desce para 9,3~dB à frequência de relógio, onde a malha já não tem
-ganho, o que exigiria uma alimentação bem desacoplada.
+Os restantes resultados são coerentes com a análise teórica: a impedância de saída (78,8~$\Omega$ em DC) segue o modelo do
+seguidor de fonte, e o PSRR$^+$, de 68,3~dB em DC, desce para 8,7~dB à frequência de relógio, onde a malha já não tem
+ganho, o que exigiria uma alimentação bem desacoplada. O ruído de saída subiu de 88,6 para 132,5~$\mu$V$_{rms}$ com a
+substituição das fontes ideais, que não têm ruído, por transístores, sobretudo as fontes $I_{extra}$, que injetam
+corrente diretamente nos nós do primeiro andar.
 
-Por fim, algumas margens do circuito final são reduzidas, nomeadamente 1,7~mV na queda inicial e cerca de 35~mV na
-saturação de $M_3$ e $M_5$. O circuito cumpre as especificações no caso nominal, mas uma análise de \textit{corners} e de
-Monte Carlo seria necessária para garantir o funcionamento com variações de processo, tensão e temperatura.
+Por fim, algumas margens do circuito final são reduzidas: 2,0~mV na queda máxima, $2{,}1^\circ$ na margem de fase e cerca
+de 38~mV na saturação de $M_{3A}$ e $M_{3B}$, que pode ser aumentada subindo $V_{B3}$ para cerca de 0,85~V. Com a gate de
+$M_{5C}$ em $V_{DD}$, $M_5$ deixou de ter pouca margem (916~mV). O circuito cumpre as especificações no caso nominal, mas
+uma análise de \textit{corners} e de Monte Carlo seria necessária para garantir o funcionamento com variações de processo,
+tensão e temperatura, em particular da tensão $V_{B3}$ e do emparelhamento das fontes $I_{extra}$.

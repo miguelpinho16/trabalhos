@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.20)  17 NOV 2026 23:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.20)  18 NOV 2026 00:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -623,7 +623,7 @@ Package hyperref Info: Link coloring ON on input line 9.
 \openout3 = `main.out'.
 
  (capa.tex
-<IMAGENS/logo_fct.png, id=115, 288.07625pt x 68.255pt>
+<IMAGENS/logo_fct.png, id=123, 288.07625pt x 68.255pt>
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 12.
@@ -677,12 +677,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has b
                    \relax 
 l.21 \newpage
               [1{C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}] (introducao.tex
-<IMAGENS/Reference buffer architecture.png, id=162, 594.42075pt x 236.082pt>
+<IMAGENS/Reference buffer architecture.png, id=172, 594.42075pt x 236.082pt>
 File: IMAGENS/Reference buffer architecture.png Graphic file (type png)
 <use IMAGENS/Reference buffer architecture.png>
 Package pdftex.def Info: IMAGENS/Reference buffer architecture.png  used on input line 25.
 (pdftex.def)             Requested size: 386.95897pt x 153.68562pt.
-<IMAGENS/Suggested circuit.png, id=165, 551.661pt x 265.59225pt>
+<IMAGENS/Suggested circuit.png, id=175, 551.661pt x 265.59225pt>
 File: IMAGENS/Suggested circuit.png Graphic file (type png)
 <use IMAGENS/Suggested circuit.png>
 Package pdftex.def Info: IMAGENS/Suggested circuit.png  used on input line 38.
@@ -698,7 +698,7 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 24.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [3] (desenvolvimento.tex
-<IMAGENS/primeiro circuito.png, id=185, 716.9184pt x 345.4506pt>
+<IMAGENS/primeiro circuito.png, id=195, 716.9184pt x 345.4506pt>
 File: IMAGENS/primeiro circuito.png Graphic file (type png)
 <use IMAGENS/primeiro circuito.png>
 Package pdftex.def Info: IMAGENS/primeiro circuito.png  used on input line 25.
@@ -708,12 +708,12 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 72.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [4 <./IMAGENS/primeiro circuito.png>]
-<IMAGENS/fig1_gm_vs_CD.png, id=204, 1011.78pt x 289.08pt>
+<IMAGENS/fig1_gm_vs_CD.png, id=214, 1011.78pt x 289.08pt>
 File: IMAGENS/fig1_gm_vs_CD.png Graphic file (type png)
 <use IMAGENS/fig1_gm_vs_CD.png>
 Package pdftex.def Info: IMAGENS/fig1_gm_vs_CD.png  used on input line 125.
 (pdftex.def)             Requested size: 483.69687pt x 138.20103pt.
-<IMAGENS/fig2_Vout_t.png, id=206, 867.24pt x 542.025pt>
+<IMAGENS/fig2_Vout_t.png, id=216, 867.24pt x 542.025pt>
 File: IMAGENS/fig2_Vout_t.png Graphic file (type png)
 <use IMAGENS/fig2_Vout_t.png>
 Package pdftex.def Info: IMAGENS/fig2_Vout_t.png  used on input line 134.
@@ -723,12 +723,12 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 138.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [5{C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc} <./IMAGENS/fig1_gm_vs_CD.png>]
-<IMAGENS/fig3_erro_vs_gm.png, id=220, 542.025pt x 325.215pt>
+<IMAGENS/fig3_erro_vs_gm.png, id=230, 542.025pt x 325.215pt>
 File: IMAGENS/fig3_erro_vs_gm.png Graphic file (type png)
 <use IMAGENS/fig3_erro_vs_gm.png>
 Package pdftex.def Info: IMAGENS/fig3_erro_vs_gm.png  used on input line 143.
 (pdftex.def)             Requested size: 386.95897pt x 232.18456pt.
-<IMAGENS/fig4_mapa_CD_gm.png, id=221, 578.16pt x 361.35pt>
+<IMAGENS/fig4_mapa_CD_gm.png, id=231, 578.16pt x 361.35pt>
 File: IMAGENS/fig4_mapa_CD_gm.png Graphic file (type png)
 <use IMAGENS/fig4_mapa_CD_gm.png>
 Package pdftex.def Info: IMAGENS/fig4_mapa_CD_gm.png  used on input line 150.
@@ -742,7 +742,7 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 16
  (C:\Users\denpo\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<IMAGENS/m11 cadence circuito.png, id=233, 652.23676pt x 304.7385pt>
+<IMAGENS/m11 cadence circuito.png, id=243, 652.23676pt x 304.7385pt>
 File: IMAGENS/m11 cadence circuito.png Graphic file (type png)
 <use IMAGENS/m11 cadence circuito.png>
 Package pdftex.def Info: IMAGENS/m11 cadence circuito.png  used on input line 180.
@@ -774,12 +774,12 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 342.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
 [9]
-<IMAGENS/circuito_simplificado_sem_Iextra.png, id=267, 2649.9pt x 1806.75pt>
+<IMAGENS/circuito_simplificado_sem_Iextra.png, id=277, 2649.9pt x 1806.75pt>
 File: IMAGENS/circuito_simplificado_sem_Iextra.png Graphic file (type png)
 <use IMAGENS/circuito_simplificado_sem_Iextra.png>
 Package pdftex.def Info: IMAGENS/circuito_simplificado_sem_Iextra.png  used on input line 346.
 (pdftex.def)             Requested size: 386.95897pt x 263.83293pt.
-<IMAGENS/circuito_simplificado_parasitas.png, id=271, 4577.1pt x 2107.875pt>
+<IMAGENS/circuito_simplificado_parasitas.png, id=281, 4577.1pt x 2107.875pt>
 File: IMAGENS/circuito_simplificado_parasitas.png Graphic file (type png)
 <use IMAGENS/circuito_simplificado_parasitas.png>
 Package pdftex.def Info: IMAGENS/circuito_simplificado_parasitas.png  used on input line 368.
@@ -794,7 +794,7 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 429.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [11 <./IMAGENS/circuito_simplificado_parasitas.png (PNG copy)>]
-<IMAGENS/modelo_simplificado.png, id=289, 2710.125pt x 1264.725pt>
+<IMAGENS/modelo_simplificado.png, id=299, 2710.125pt x 1264.725pt>
 File: IMAGENS/modelo_simplificado.png Graphic file (type png)
 <use IMAGENS/modelo_simplificado.png>
 Package pdftex.def Info: IMAGENS/modelo_simplificado.png  used on input line 458.
@@ -819,7 +819,7 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 689.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [15]
-<IMAGENS/circuito_simplificado_com_Iextra.png, id=371, 2649.9pt x 1806.75pt>
+<IMAGENS/circuito_simplificado_com_Iextra.png, id=381, 2649.9pt x 1806.75pt>
 File: IMAGENS/circuito_simplificado_com_Iextra.png Graphic file (type png)
 <use IMAGENS/circuito_simplificado_com_Iextra.png>
 Package pdftex.def Info: IMAGENS/circuito_simplificado_com_Iextra.png  used on input line 714.
@@ -836,12 +836,12 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 829.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [17]
-<IMAGENS/transistores_previsto_simulado.png, id=400, 578.16pt x 260.172pt>
+<IMAGENS/transistores_previsto_simulado.png, id=410, 578.16pt x 260.172pt>
 File: IMAGENS/transistores_previsto_simulado.png Graphic file (type png)
 <use IMAGENS/transistores_previsto_simulado.png>
 Package pdftex.def Info: IMAGENS/transistores_previsto_simulado.png  used on input line 832.
 (pdftex.def)             Requested size: 411.14528pt x 185.0132pt.
-<IMAGENS/comparacao_desempenho.png, id=404, 867.24pt x 491.436pt>
+<IMAGENS/comparacao_desempenho.png, id=414, 867.24pt x 491.436pt>
 File: IMAGENS/comparacao_desempenho.png Graphic file (type png)
 <use IMAGENS/comparacao_desempenho.png>
 Package pdftex.def Info: IMAGENS/comparacao_desempenho.png  used on input line 877.
@@ -851,12 +851,12 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 881.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [18 <./IMAGENS/transistores_previsto_simulado.png>]
-<IMAGENS/bode_aprox_exato_sim.png, id=417, 578.16pt x 469.755pt>
+<IMAGENS/bode_aprox_exato_sim.png, id=427, 578.16pt x 469.755pt>
 File: IMAGENS/bode_aprox_exato_sim.png Graphic file (type png)
 <use IMAGENS/bode_aprox_exato_sim.png>
 Package pdftex.def Info: IMAGENS/bode_aprox_exato_sim.png  used on input line 884.
 (pdftex.def)             Requested size: 386.95897pt x 314.4045pt.
-<IMAGENS/polos_zeros_comparacao.png, id=418, 578.16pt x 231.264pt>
+<IMAGENS/polos_zeros_comparacao.png, id=428, 578.16pt x 231.264pt>
 File: IMAGENS/polos_zeros_comparacao.png Graphic file (type png)
 <use IMAGENS/polos_zeros_comparacao.png>
 Package pdftex.def Info: IMAGENS/polos_zeros_comparacao.png  used on input line 891.
@@ -866,12 +866,12 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 895.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [19 <./IMAGENS/comparacao_desempenho.png> <./IMAGENS/bode_aprox_exato_sim.png>]
-<IMAGENS/bode_L.png, id=431, 578.16pt x 469.755pt>
+<IMAGENS/bode_L.png, id=441, 578.16pt x 469.755pt>
 File: IMAGENS/bode_L.png Graphic file (type png)
 <use IMAGENS/bode_L.png>
 Package pdftex.def Info: IMAGENS/bode_L.png  used on input line 929.
 (pdftex.def)             Requested size: 232.17242pt x 188.63696pt.
-<IMAGENS/nyquist_L.png, id=432, 867.24pt x 361.35pt>
+<IMAGENS/nyquist_L.png, id=442, 867.24pt x 361.35pt>
 File: IMAGENS/nyquist_L.png Graphic file (type png)
 <use IMAGENS/nyquist_L.png>
 Package pdftex.def Info: IMAGENS/nyquist_L.png  used on input line 934.
@@ -891,140 +891,168 @@ File: IMAGENS/logo_fct.png Graphic file (type png)
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1097.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
  [22]
-<IMAGENS/total_esquematico_op.png, id=475, 1650.165pt x 836.3747pt>
-File: IMAGENS/total_esquematico_op.png Graphic file (type png)
-<use IMAGENS/total_esquematico_op.png>
-Package pdftex.def Info: IMAGENS/total_esquematico_op.png  used on input line 1163.
-(pdftex.def)             Requested size: 483.69687pt x 245.15866pt.
+Overfull \hbox (4.40167pt too wide) in paragraph at lines 1112--1126
+ [][] 
+ []
+
+<IMAGENS/fullBiasSchematic.png, id=488, 2136.48187pt x 828.84656pt>
+File: IMAGENS/fullBiasSchematic.png Graphic file (type png)
+<use IMAGENS/fullBiasSchematic.png>
+Package pdftex.def Info: IMAGENS/fullBiasSchematic.png  used on input line 1147.
+(pdftex.def)             Requested size: 483.69687pt x 187.64597pt.
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1167.
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1158.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [23]
-<IMAGENS/esquematico_amplificador_op.png, id=489, 1708.13156pt x 858.20625pt>
-File: IMAGENS/esquematico_amplificador_op.png Graphic file (type png)
-<use IMAGENS/esquematico_amplificador_op.png>
-Package pdftex.def Info: IMAGENS/esquematico_amplificador_op.png  used on input line 1170.
-(pdftex.def)             Requested size: 483.69687pt x 243.0199pt.
+[23 <./IMAGENS/fullBiasSchematic.png>]
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1202.
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1231.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [24 <./IMAGENS/total_esquematico_op.png> <./IMAGENS/esquematico_amplificador_op.png>]
-<IMAGENS/ganho_fase.png, id=504, 2588.92218pt x 1083.29718pt>
+ [24]
+<IMAGENS/fullSchematic.png, id=517, 1528.96219pt x 575.90157pt>
+File: IMAGENS/fullSchematic.png Graphic file (type png)
+<use IMAGENS/fullSchematic.png>
+Package pdftex.def Info: IMAGENS/fullSchematic.png  used on input line 1273.
+(pdftex.def)             Requested size: 483.69687pt x 182.19205pt.
+<IMAGENS/fullAmpSchematic.png, id=518, 1359.57938pt x 840.13875pt>
+File: IMAGENS/fullAmpSchematic.png Graphic file (type png)
+<use IMAGENS/fullAmpSchematic.png>
+Package pdftex.def Info: IMAGENS/fullAmpSchematic.png  used on input line 1280.
+(pdftex.def)             Requested size: 483.69687pt x 298.88591pt.
+File: IMAGENS/logo_fct.png Graphic file (type png)
+<use IMAGENS/logo_fct.png>
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1284.
+(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
+ [25 <./IMAGENS/fullSchematic.png>]
+File: IMAGENS/logo_fct.png Graphic file (type png)
+<use IMAGENS/logo_fct.png>
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1344.
+(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
+ [26 <./IMAGENS/fullAmpSchematic.png>]
+<IMAGENS/ganho_fase.png, id=543, 2588.92218pt x 1083.29718pt>
 File: IMAGENS/ganho_fase.png Graphic file (type png)
 <use IMAGENS/ganho_fase.png>
-Package pdftex.def Info: IMAGENS/ganho_fase.png  used on input line 1216.
+Package pdftex.def Info: IMAGENS/ganho_fase.png  used on input line 1384.
 (pdftex.def)             Requested size: 483.69687pt x 202.39041pt.
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1250.
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1389.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [25 <./IMAGENS/ganho_fase.png>]
-<IMAGENS/zout_mag.png, id=517, 2589.675pt x 1084.05pt>
+ [27]
+File: IMAGENS/logo_fct.png Graphic file (type png)
+<use IMAGENS/logo_fct.png>
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1437.
+(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
+ [28 <./IMAGENS/ganho_fase.png>]
+File: IMAGENS/logo_fct.png Graphic file (type png)
+<use IMAGENS/logo_fct.png>
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1528.
+(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
+ [29]
+<IMAGENS/zout_mag.png, id=572, 2589.675pt x 1084.05pt>
 File: IMAGENS/zout_mag.png Graphic file (type png)
 <use IMAGENS/zout_mag.png>
-Package pdftex.def Info: IMAGENS/zout_mag.png  used on input line 1299.
+Package pdftex.def Info: IMAGENS/zout_mag.png  used on input line 1549.
 (pdftex.def)             Requested size: 483.69687pt x 202.46489pt.
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1304.
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1584.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [26]
-File: IMAGENS/logo_fct.png Graphic file (type png)
-<use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1359.
-(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [27 <./IMAGENS/zout_mag.png>]
-<IMAGENS/vout_noise_psd.png, id=539, 2588.92218pt x 1083.29718pt>
+ [30 <./IMAGENS/zout_mag.png>]
+<IMAGENS/vout_noise_psd.png, id=588, 2588.92218pt x 1083.29718pt>
 File: IMAGENS/vout_noise_psd.png Graphic file (type png)
 <use IMAGENS/vout_noise_psd.png>
-Package pdftex.def Info: IMAGENS/vout_noise_psd.png  used on input line 1367.
+Package pdftex.def Info: IMAGENS/vout_noise_psd.png  used on input line 1617.
 (pdftex.def)             Requested size: 483.69687pt x 202.39041pt.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1399.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 1399.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1399.
-
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1416.
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1633.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
-[28 <./IMAGENS/vout_noise_psd.png>]
-<IMAGENS/psrr_plus.png, id=551, 2589.675pt x 1084.05pt>
+ [31 <./IMAGENS/vout_noise_psd.png>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1649.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 1649.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1649.
+
+<IMAGENS/psrr_plus.png, id=602, 2589.675pt x 1084.05pt>
 File: IMAGENS/psrr_plus.png Graphic file (type png)
 <use IMAGENS/psrr_plus.png>
-Package pdftex.def Info: IMAGENS/psrr_plus.png  used on input line 1419.
+Package pdftex.def Info: IMAGENS/psrr_plus.png  used on input line 1669.
 (pdftex.def)             Requested size: 483.69687pt x 202.46489pt.
-<IMAGENS/vdac_tran.png, id=554, 2589.675pt x 1084.05pt>
+File: IMAGENS/logo_fct.png Graphic file (type png)
+<use IMAGENS/logo_fct.png>
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1690.
+(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
+[32 <./IMAGENS/psrr_plus.png>]
+<IMAGENS/vdac_tran.png, id=611, 2589.675pt x 1084.05pt>
 File: IMAGENS/vdac_tran.png Graphic file (type png)
 <use IMAGENS/vdac_tran.png>
-Package pdftex.def Info: IMAGENS/vdac_tran.png  used on input line 1466.
+Package pdftex.def Info: IMAGENS/vdac_tran.png  used on input line 1716.
 (pdftex.def)             Requested size: 483.69687pt x 202.46489pt.
-<IMAGENS/vout_tran.png, id=555, 2589.675pt x 1084.05pt>
+<IMAGENS/vout_tran.png, id=612, 2589.675pt x 1084.05pt>
 File: IMAGENS/vout_tran.png Graphic file (type png)
 <use IMAGENS/vout_tran.png>
-Package pdftex.def Info: IMAGENS/vout_tran.png  used on input line 1467.
+Package pdftex.def Info: IMAGENS/vout_tran.png  used on input line 1717.
 (pdftex.def)             Requested size: 483.69687pt x 202.46489pt.
-File: IMAGENS/logo_fct.png Graphic file (type png)
-<use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1472.
-(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [29 <./IMAGENS/psrr_plus.png>]
-<IMAGENS/vctr_tran.png, id=563, 2589.675pt x 1084.05pt>
+<IMAGENS/vctr_tran.png, id=613, 2589.675pt x 1084.05pt>
 File: IMAGENS/vctr_tran.png Graphic file (type png)
 <use IMAGENS/vctr_tran.png>
-Package pdftex.def Info: IMAGENS/vctr_tran.png  used on input line 1475.
+Package pdftex.def Info: IMAGENS/vctr_tran.png  used on input line 1725.
 (pdftex.def)             Requested size: 483.69687pt x 202.46489pt.
-<IMAGENS/voutr_tran.png, id=564, 2589.675pt x 1084.05pt>
+<IMAGENS/voutr_tran.png, id=614, 2589.675pt x 1084.05pt>
 File: IMAGENS/voutr_tran.png Graphic file (type png)
 <use IMAGENS/voutr_tran.png>
-Package pdftex.def Info: IMAGENS/voutr_tran.png  used on input line 1476.
+Package pdftex.def Info: IMAGENS/voutr_tran.png  used on input line 1726.
 (pdftex.def)             Requested size: 483.69687pt x 202.46489pt.
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1481.
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1731.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [30 <./IMAGENS/vdac_tran.png> <./IMAGENS/vout_tran.png>]
+ [33 <./IMAGENS/vdac_tran.png> <./IMAGENS/vout_tran.png>]
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
-Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1515.
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 1765.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [31 <./IMAGENS/vctr_tran.png> <./IMAGENS/voutr_tran.png>]
-<IMAGENS/valores.png, id=585, 824.32968pt x 1083.29718pt>
-File: IMAGENS/valores.png Graphic file (type png)
-<use IMAGENS/valores.png>
-Package pdftex.def Info: IMAGENS/valores.png  used on input line 1560.
-(pdftex.def)             Requested size: 362.77264pt x 476.73488pt.
+ [34 <./IMAGENS/vctr_tran.png> <./IMAGENS/voutr_tran.png>]
+<IMAGENS/fullMetricBehavior.png, id=635, 519.44063pt x 636.87938pt>
+File: IMAGENS/fullMetricBehavior.png Graphic file (type png)
+<use IMAGENS/fullMetricBehavior.png>
+Package pdftex.def Info: IMAGENS/fullMetricBehavior.png  used on input line 1809.
+(pdftex.def)             Requested size: 362.77264pt x 444.79213pt.
 )
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 26.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [32]
+ [35]
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 27.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [33 <./IMAGENS/valores.png>] (conclusao.tex)
+ [36 <./IMAGENS/fullMetricBehavior.png>] (conclusao.tex)
+File: IMAGENS/logo_fct.png Graphic file (type png)
+<use IMAGENS/logo_fct.png>
+Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 29.
+(pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
+ [37]
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 30.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [34] (referencias.tex)
+ [38] (referencias.tex)
 File: IMAGENS/logo_fct.png Graphic file (type png)
 <use IMAGENS/logo_fct.png>
 Package pdftex.def Info: IMAGENS/logo_fct.png  used on input line 33.
 (pdftex.def)             Requested size: 120.08568pt x 28.45274pt.
- [35
+ [39
 
 ] (main.aux)
  ***********
@@ -1032,20 +1060,20 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-06>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 02052AF13F7CA2A227EFC8BD073C1D92;5131.
+(rerunfilecheck)             Checksum: 132A8941313B498241E511AFE20A3C15;5606.
  ) 
 Here is how much of TeX's memory you used:
- 17153 strings out of 467871
- 282503 string characters out of 5418375
- 731700 words of memory out of 5000000
- 45513 multiletter control sequences out of 15000+600000
- 718307 words of font info for 99 fonts, out of 8000000 for 9000
+ 17193 strings out of 467871
+ 283167 string characters out of 5418375
+ 733486 words of memory out of 5000000
+ 45531 multiletter control sequences out of 15000+600000
+ 722940 words of font info for 101 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  77i,16n,93p,1261b,604s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (36 pages, 8193470 bytes).
+<C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/denpo/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on main.pdf (40 pages, 7986030 bytes).
 PDF statistics:
- 774 PDF objects out of 1000 (max. 8388607)
- 202 named destinations out of 1000 (max. 500000)
- 375 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 845 PDF objects out of 1000 (max. 8388607)
+ 222 named destinations out of 1000 (max. 500000)
+ 396 words of extra memory for PDF output out of 10000 (max. 10000000)
 

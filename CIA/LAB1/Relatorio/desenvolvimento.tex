@@ -1091,16 +1091,18 @@ modo a que a corrente da cauda e a do segundo andar escalem em conjunto, e reduz
 ($I_B$ de 57,46 para 50~$\mu$A), o segundo andar ($M_4$ de 100 para 80 e $M_5$ de 7 para 6), a corrente $I_{extra}$
 (de 244 para 170~$\mu$A), o par de entrada ($M_1$ de 39 para 28) e o condensador de compensação ($C_C$ de 3 para 2,75~pF).
 Como o GBW é dado por $g_{m1B}/(2\pi C_C)$, a redução de $C_C$ permite manter o GBW com menos $g_{m1B}$ e, por isso, com menos
-corrente na cauda. A corrente dos seguidores foi ligeiramente aumentada ($I_{B3} = I_{B4}$ de 464 para 483~$\mu$A), o que
+corrente na cauda. A corrente dos seguidores foi ligeiramente aumentada ($I_{B1} = I_{B11}$ de 464 para 483~$\mu$A), o que
 aumenta $g_{m11}$ para 11,49~mS e não entra no FOM. Com esta corrente, $C_{gs11}$ passa de 0,997 para
 0,9995~pF, pelo que $C_P = 10\,C_{gs11}$ foi atualizado para 9,995~pF.
 
-O amplificador final consome $I_{VDD} = 1{,}00$~mA, menos de metade do ponto anterior e cerca de um quarto do
-dimensionamento inicial, e cumpre o GBW e a margem de fase com folga ($GBW = 107{,}9$~MHz, $PM = 66{,}5^\circ$).
+Com fontes de corrente ideais, o amplificador passou a consumir $I_{VDD} = 1{,}00$~mA, 20\,\% menos do que o ponto anterior
+e cerca de um quarto do dimensionamento inicial, e cumpre o GBW e a margem de fase com folga ($GBW = 107{,}9$~MHz,
+$PM = 66{,}5^\circ$). Este ponto foi o de partida para a substituição das fontes ideais (Secção~\ref{subsec:bias}).
 
-\paragraph{Ponto final.}
-A Tabela~\ref{tab:iter_resumo} resume a evolução do projeto. A corrente do amplificador foi calculada como a corrente total
-menos a dos dois seguidores ($2 \times 464~\mu$A nas iterações intermédias).
+\paragraph{Evolução do projeto.}
+A Tabela~\ref{tab:iter_resumo} resume a evolução do projeto. Nas iterações com fontes ideais, a corrente do amplificador
+foi calculada como a corrente total menos a dos dois seguidores. Na última linha, $I_{VDD}$ inclui também os ramos do
+circuito de polarização.
 
 \begin{table}[H]
     \centering
@@ -1111,45 +1113,153 @@ menos a dos dois seguidores ($2 \times 464~\mu$A nas iterações intermédias).
         \toprule
         Iteração & $C_C$ [pF] & $C_P$ [pF] & $GBW$ [MHz] & PM [$^\circ$] & $I_{VDD}$ [mA] & FOM [V$^{-1}$] \\
         \midrule
-        Inicial ($C_P = 10\,C_{gg11}$)     & 29   & 24,2  & 87,2  & 49,2 & 4,00 & $1{,}12\times10^3$ \\
-        $C_C = 2$~pF, $k = 1$              & 2    & 24,2  & 85    & 37   & 0,95 & -- \\
-        $C_P = 10\,C_{gs11}$               & 2    & 11,5  & 100,5 & 49,6 & 0,96 & $2{,}28\times10^3$ \\
-        $M_2$, $M_3$, $M_5$                & 2    & 11,5  & 105,2 & 52,6 & 0,96 & $2{,}05\times10^3$ \\
-        $C_C$, cauda e $M_1$               & 3    & 11,5  & 104,2 & 60,1 & 1,26 & $1{,}41\times10^3$ \\
-        $C_P$ correto                      & 3    & 9,97  & 104,8 & 62,6 & 1,25 & $1{,}25\times10^3$ \\
-        \textbf{Final}                     & 2,75 & 9,995 & 107,9 & 66,5 & 1,00 & $\mathbf{1{,}54\times10^3}$ \\
+        Inicial ($C_P = 10\,C_{gg11}$)     & 29   & 24,2  & 87,2  & 49,2 & 4,00  & $1{,}12\times10^3$ \\
+        $C_C = 2$~pF, $k = 1$              & 2    & 24,2  & 85    & 37   & 0,95  & -- \\
+        $C_P = 10\,C_{gs11}$               & 2    & 11,5  & 100,5 & 49,6 & 0,96  & $2{,}28\times10^3$ \\
+        $M_2$, $M_3$, $M_5$                & 2    & 11,5  & 105,2 & 52,6 & 0,96  & $2{,}05\times10^3$ \\
+        $C_C$, cauda e $M_1$               & 3    & 11,5  & 104,2 & 60,1 & 1,26  & $1{,}41\times10^3$ \\
+        $C_P$ correto                      & 3    & 9,97  & 104,8 & 62,6 & 1,25  & $1{,}25\times10^3$ \\
+        Fontes ideais                      & 2,75 & 9,995 & 107,9 & 66,5 & 1,004 & $1{,}54\times10^3$ \\
+        \textbf{Final (polarização com transístores)} & 2,75 & 9,995 & 113,7 & 62,1 & 1,141 & $\mathbf{1{,}52\times10^3}$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 As iterações com $C_C = 2$~pF têm um FOM mais elevado, mas não cumprem a margem de fase, pelo que não são soluções
 válidas. Note-se ainda que o FOM é proporcional a $C_P$: a correção de $C_P$ para $10\,C_{gs11}$ reduz o FOM sem que o
-circuito tenha piorado, e a comparação do FOM só é justa entre soluções com o mesmo $C_P$. Entre as soluções que cumprem
-todas as especificações, a final é a de maior FOM:
+circuito tenha piorado, e a comparação do FOM só é justa entre soluções com o mesmo $C_P$. A substituição das fontes ideais
+custa apenas 1\,\% de FOM (de 1537 para 1522~V$^{-1}$): a corrente adicional dos ramos de polarização (+13,7\,\%) é quase
+compensada pelo aumento do GBW e do ganho.
+
+% ============================================================ CIRCUITO DE POLARIZAÇÃO ============================================================
+% FIXME: confirmar a alínea do enunciado a que corresponde esta secção
+\subsection{Circuito de polarização}
+\label{subsec:bias}
+
+As fontes ideais usadas no dimensionamento ($I_{extra}$, $I_{B1}$, $I_{B11}$ e a tensão $V_{B3} = 0{,}8$~V) foram substituídas
+por espelhos de corrente e geradores de tensão de polarização. Manteve-se apenas uma referência ideal, $I_B = 50~\mu$A, que
+entra no díodo $M_{4A}$. Todas as outras correntes e tensões são derivadas dela por razões de multiplicadores, pelo que
+acompanham as variações de processo e temperatura da referência. A Fig.~\ref{fig:esquematico_bias_op} mostra o circuito de
+polarização e a Tabela~\ref{tab:bias_blocos} resume a função de cada ramo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{IMAGENS/fullBiasSchematic.png}
+    \caption{Circuito de polarização final com o ponto de funcionamento anotado.}
+    \label{fig:esquematico_bias_op}
+\end{figure}
+
+\paragraph{Linhas de gate.}
+O circuito assenta em duas linhas de gate. A linha PMOS é o nó $IB$, a gate do díodo $M_{4A}$ ($V_{IB} = V_{DD} - V_{SG4A} =
+1{,}275$~V): qualquer PMOS com a fonte em $V_{DD}$ e a gate neste nó copia a corrente $I_B\,m/m_{4A}$. Além de $M_{4B}$ e $M_4$,
+que já existiam, alimenta as fontes $I_{extra}$ e os ramos de referência $M_{PR}$, $M_{PB1}$ e $M_{PB3}$. A linha NMOS ($V_{BN}$)
+é criada pelo ramo $M_{PR}$--$M_{NR}$: $M_{PR}$ copia 26,6~$\mu$A da linha PMOS para o díodo $M_{NR}$, cuja tensão de gate
+($V_{BN} = 586{,}5$~mV) é usada pelas fontes $I_{B1}$ e $I_{B11}$ e pelo ramo de $V_{BP,c}$.
+
+\paragraph{Fontes $I_{extra}$.}
+Cada $I_{extra}$ é uma fonte PMOS cascode: $M_{EXa}$ (ou $M_{EXb}$) define a corrente a partir da linha PMOS, com
+$m = 27$ e o mesmo $L$ de $M_{4A}$, o que dá $I_{extra} = 50 \times 27/8 = 168{,}75~\mu$A, e o cascode $M_{EXac}$ (ou $M_{EXbc}$)
+isola-a do nó $net5$ (ou $V_x$). O cascode é necessário por duas razões. Primeiro, $I_{extra}$ é maior do que a corrente de
+cada transístor do par (169 contra 71~$\mu$A), pelo que, sem cascode, o $g_{ds}$ da fonte ficaria em paralelo com $g_{ds1B}$ no
+nó $V_x$ e dominaria a resistência de saída do primeiro andar, o que baixaria $A_0$ e o FOM. Segundo, $net5$ e $V_x$ têm
+tensões DC diferentes (635 e 585~mV), e duas fontes simples teriam $V_{SD}$ diferentes e, por modulação do comprimento do
+canal, correntes diferentes. A diferença de corrente passaria para o espelho e daria um \textit{offset} sistemático
+$\Delta V \approx \Delta I/g_{m1B}$. Os cascodes são pequenos ($m = 10$, $L = 300$~nm), porque os seus drenos estão nos
+nós $V_x$ e $net5$, que definem os polos não dominantes.
+
+\paragraph{Tensão $V_{BP,c}$.}
+A gate dos cascodes PMOS é gerada por dois díodos PMOS em série ($M_{PB4a}$ e $M_{PB4b}$), alimentados por $M_{NB4}$ a partir
+da linha NMOS, o que dá $V_{BP,c} = V_{DD} - V_{SG,PB4a} - V_{SG,PB4b} = 0{,}669$~V. O cascode coloca então a fonte de $M_{EX}$
+a cerca de um $V_{SG}$ abaixo de $V_{DD}$, ou seja, $V_{SD,EX} \approx 545$~mV, praticamente igual a $V_{SD,4A} = 525$~mV.
+É por isso que as fontes $I_{extra}$ são as cópias mais precisas da linha PMOS (Tabela~\ref{tab:bias_espelhos}).
+
+\paragraph{Fontes $I_{B1}$ e $I_{B11}$.}
+As fontes dos seguidores são NMOS cascode: $M_{S1}$ e $M_{S11}$ ($m = 20$, $L = 2~\mu$m) copiam a linha NMOS e os cascodes
+$M_{S1C}$ e $M_{S11C}$ ($m = 12$, $L = 300$~nm) ligam a $V_{outR}$ e $V_{out}$. As duas fontes estão no mesmo espelho, com o mesmo
+$L$ e razão $1{:}k$ (com $k = 1$), e têm o mesmo $V_{DS}$ (397~mV), pelo que $I_{B1} = I_{B11}$ e, como $M_1$ e $M_{11}$ têm o
+mesmo ponto de funcionamento, $V_{out} = V_{outR}$. A gate dos cascodes ($V_{BN,c} = 0{,}968$~V) vem de dois díodos NMOS em
+série ($M_{NB1}$ e $M_{NB2}$) alimentados por $M_{PB1}$. Como $I_{B1}$ e $I_{B11}$ circulam pelos seguidores, não entram em
+$I_{VDD}$ do amplificador nem no FOM.
+
+\paragraph{Tensão $V_{B3}$.}
+$V_{B3}$ polariza os cascodes $M_{2A}$ e $M_{2B}$ e tem de cumprir duas condições: ser alta o suficiente para manter $M_{3A}$
+e $M_{3B}$ saturados, e baixa o suficiente para não tirar $M_{2B}$ da saturação, cujo dreno está em $V_x = V_{GS5}$:
 \begin{equation}
-    FOM = \frac{10^{63{,}11/20}\cdot 107{,}9~\text{MHz}\cdot 9{,}995~\text{pF}}{1{,}004~\text{mA}}
-    = \frac{1432 \cdot 107{,}9\times10^{6} \cdot 9{,}995\times10^{-12}}{1{,}004\times10^{-3}} \approx 1{,}54\times10^{3}~\text{V}^{-1}
+    V_{GS2} + V_{DSAT3} \le V_{B3} \le V_x + V_{GS2} - V_{DSAT2}
+    \quad\Rightarrow\quad 0{,}764~\text{V} \le V_{B3} \le 1{,}049~\text{V}.
 \end{equation}
+Usou-se um gerador de baixa tensão (\textit{wide-swing}): um único díodo NMOS ``magro'' ($M_{NB3}$, $W = 1{,}65~\mu$m com um
+dedo, $L = 3~\mu$m), alimentado com 13,1~$\mu$A por $M_{PB3}$. Com uma densidade de corrente muito maior do que a de $M_3$, o
+díodo tem uma tensão de \textit{overdrive} de 379~mV, cerca de 2,3 vezes a de $M_3$ (168~mV), e gera
+$V_{B3} = 802{,}4$~mV. Dois díodos em série (como em $V_{BN,c}$) dariam cerca de 1~V e deixariam $M_{2B}$ sem margem. Ao
+contrário da fonte ideal, o $V_{GS}$ de $M_{NB3}$ acompanha o processo e a temperatura dos transístores que polariza.
+
+O nó $V_{B3}$ tem impedância $1/g_{m,NB3}$, da ordem das dezenas de k$\Omega$, e não é uma massa AC como a fonte ideal.
+Numa primeira versão, $V_{B3}$ polarizava também o cascode do segundo andar, $M_{5C}$. O sinal de $V_{ctr}$ passava pelo
+$C_{gd}$ de $M_{5C}$ para $V_{B3}$ e daí, por $M_{2B}$, para $V_x$, o que criava um caminho de realimentação parasita entre
+os dois andares: o GBW caiu para 72~MHz e o erro de \textit{settling} subiu para 5,6\,\%. Por isso: (i) a gate de $M_{5C}$
+foi ligada diretamente a $V_{DD}$, que é uma massa AC, o que dá $V_{DS5} = V_{DD} - V_{GS5C} = 1{,}06$~V, ainda abaixo do
+limite de cerca de 1,2~V dos transístores de óxido fino, e $V_{DS5C} = 0{,}50$~V; (ii) colocou-se um condensador de
+desacoplamento $C_0 = 500$~fF entre $V_{B3}$ e a massa, que reduz a impedância do nó acima de alguns MHz.
 
 \begin{table}[H]
     \centering
-    \caption{Multiplicadores finais dos transístores e componentes.}
-    \label{tab:final_dim}
-    \begin{tabular}{lc|lc}
+    \caption{Ramos do circuito de polarização.}
+    \label{tab:bias_blocos}
+    \small
+    \begin{tabular}{llcc}
         \toprule
-        Elemento & Valor & Elemento & Valor \\
+        Ramo & Função & Corrente [$\mu$A] & Tensão gerada \\
         \midrule
-        $M_{1A}$, $M_{1B}$ & 28  & $M_{4A}$ ($0{,}1\,M_4$) & 8 \\
-        $M_{2A}$, $M_{2B}$ & 5   & $M_{4B}$ ($0{,}3\,M_4$) & 24 \\
-        $M_{3A}$, $M_{3B}$ & 4   & $M_5$, $M_{5C}$         & 6 \\
-        $M_4$              & 80  & $M_{11}$, $M_1$         & 180 \\
-        $C_C$              & 2,75~pF & $C_P$ ($10 \times 999{,}5$~fF) & 9,995~pF \\
-        $C_D$              & 9~pF    & $I_{extra}$         & 170~$\mu$A \\
-        $I_B$              & 50~$\mu$A & $I_{B3} = I_{B4}$ & 483~$\mu$A \\
+        $M_{4A}$ (díodo) + $I_B$ ideal       & referência e linha PMOS            & 50,0  & $V_{IB} = 1{,}275$~V \\
+        $M_{PR}$ $\rightarrow$ $M_{NR}$      & linha NMOS                         & 26,6  & $V_{BN} = 0{,}587$~V \\
+        $M_{PB1}$ $\rightarrow$ $M_{NB2}$, $M_{NB1}$ & gate dos cascodes $M_{S1C}$, $M_{S11C}$ & 72,4 & $V_{BN,c} = 0{,}968$~V \\
+        $M_{PB3}$ $\rightarrow$ $M_{NB3}$    & gate dos cascodes $M_{2A}$, $M_{2B}$ & 13,1 & $V_{B3} = 0{,}802$~V \\
+        $M_{NB4}$ $\rightarrow$ $M_{PB4b}$, $M_{PB4a}$ & gate dos cascodes $M_{EXac}$, $M_{EXbc}$ & 26,8 & $V_{BP,c} = 0{,}669$~V \\
+        \midrule
+        \multicolumn{2}{l}{Total dos ramos de referência (sem $M_{4A}$)} & 138,8 & \\
         \bottomrule
     \end{tabular}
 \end{table}
-% FIXME: se quiseres, acrescentar os comprimentos L finais de cada transístor (L1_var ... L5C_var no Maestro)
+
+\paragraph{Precisão das cópias.}
+A Tabela~\ref{tab:bias_espelhos} compara a corrente esperada de cada cópia ($I_{ref}\,m/m_{ref}$) com a simulada. As cópias
+sem cascode têm erros de 4 a 6\,\%, com o sinal que a modulação do comprimento do canal prevê: as que têm $V_{SD}$ menor do que
+o díodo de referência (525~mV) conduzem menos ($M_{4B}$, $M_4$) e as que têm $V_{SD}$ maior conduzem mais ($M_{PR}$, $M_{PB3}$).
+Estes erros são sistemáticos e já estão incluídos no dimensionamento, porque este foi feito no circuito completo. As cópias
+críticas são precisas: as duas $I_{extra}$ diferem 0,2\,\% do valor esperado e são iguais entre si, e $I_{B1} = I_{B11}$.
+
+\begin{table}[H]
+    \centering
+    \caption{Corrente esperada e simulada de cada cópia (referências: $M_{4A}$ com 50~$\mu$A e $V_{SD} = 525$~mV; $M_{NR}$ com
+    26,57~$\mu$A e $V_{DS} = 587$~mV).}
+    \label{tab:bias_espelhos}
+    \small
+    \begin{tabular}{lccccc}
+        \toprule
+        Cópia & $m/m_{ref}$ & Esperada [$\mu$A] & Simulada [$\mu$A] & Erro & $|V_{DS}|$ [mV] \\
+        \midrule
+        $M_{4B}$               & 24/8 & 150,0  & 142,4 & $-5{,}1$\,\% & 254 \\
+        $M_4$                  & 80/8 & 500,0  & 471,2 & $-5{,}8$\,\% & 236 \\
+        $M_{EXa}$, $M_{EXb}$ (cascode) & 27/8 & 168,75 & 169,1 & $+0{,}2$\,\% & 545 \\
+        $M_{PR}$               & 4/8  & 25,0   & 26,6  & $+6{,}3$\,\% & 1214 \\
+        $M_{PB3}$              & 2/8  & 12,5   & 13,1  & $+4{,}5$\,\% & 998 \\
+        $M_{S1}$, $M_{S11}$ (cascode) & 20/1 & 531,4 & 520,3 & $-2{,}1$\,\% & 397 \\
+        $M_{NB4}$              & 1/1  & 26,6   & 26,8  & $+0{,}8$\,\% & 669 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+O erro de $-2{,}1$\,\% em $M_{S1}$ e $M_{S11}$ vem de $V_{BN,c}$: com $V_{BN,c} = 0{,}968$~V, os cascodes deixam $V_{DS} = 397$~mV nas
+fontes, contra 587~mV no díodo $M_{NR}$. Com $V_{BN,c} \approx 2\,V_{GS,NR} \approx 1{,}17$~V, os cascodes deixariam
+nas fontes o mesmo $V_{DS}$ do díodo $M_{NR}$ e o erro desapareceria. Como as duas fontes têm o mesmo erro, a relação $I_{B1} = I_{B11}$ mantém-se.
+
+\paragraph{Consumo da polarização e melhoria possível.}
+Os ramos de referência consomem 138,8~$\mu$A, 12\,\% do $I_{VDD}$ do amplificador. O ramo de $V_{BN,c}$ consome sozinho
+72,4~$\mu$A, embora só polarize duas gates. Com $m = 4$ e o mesmo $L$ e $V_{SG}$ de $M_{PR}$, $M_{PB1}$ deveria copiar cerca
+de 26~$\mu$A; o valor simulado é quase o triplo e o seu $|V_{th}|$ (526,5~mV) é diferente do da linha PMOS (413,7~mV).
+Reduzir este ramo para cerca de 26~$\mu$A baixaria $I_{VDD}$ para cerca de 1,095~mA e aumentaria o FOM em cerca de 4\,\%.
+% FIXME: com m = 4 e L = L4_var, MPB1 deveria dar ~26 uA; confirmar as propriedades da instância (nome "M3" no esquemático)
 
 % ============================================================ CIRCUITO FINAL ============================================================
 % ========== Alíneas g) e h) ==========
@@ -1160,54 +1270,112 @@ todas as especificações, a final é a de maior FOM:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{IMAGENS/total_esquematico_op.png}
+    \includegraphics[width=\linewidth]{IMAGENS/fullSchematic.png}
     \caption{Circuito completo final com o ponto de funcionamento anotado.}
     \label{fig:esquematico_total_op}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{IMAGENS/esquematico_amplificador_op.png}
+    \includegraphics[width=\linewidth]{IMAGENS/fullAmpSchematic.png}
     \caption{Amplificador final com o ponto de funcionamento anotado.}
     \label{fig:esquematico_amp_op}
 \end{figure}
 
 A Fig.~\ref{fig:esquematico_total_op} mostra o circuito completo e a Fig.~\ref{fig:esquematico_amp_op} o amplificador,
-ambos com o ponto de funcionamento anotado. Os valores estão resumidos na Tabela~\ref{tab:op_final}.
-
+ambos com o ponto de funcionamento anotado. Os valores estão resumidos na Tabela~\ref{tab:op_final} (amplificador e
+seguidores) e na Tabela~\ref{tab:op_bias} (ramos de polarização). A Tabela~\ref{tab:nos_final} resume as tensões dos nós
+internos.
 
 \begin{table}[H]
     \centering
-    \caption{Ponto de funcionamento do circuito final (valores absolutos; nos PMOS, $V_{SG}$ e $V_{SD}$).}
+    \caption{Ponto de funcionamento do amplificador e dos seguidores (valores absolutos; nos PMOS, $V_{SG}$ e $V_{SD}$).}
     \label{tab:op_final}
+    \small
     \begin{tabular}{lccccc}
         \toprule
         Transístor & $I_D$ [$\mu$A] & $V_{GS}$ [mV] & $V_{DS}$ [mV] & $V_{DSAT}$ [mV] & $V_{DS} - V_{DSAT}$ [mV] \\
         \midrule
-        $M_{1A}$          & 71,5  & 447   & 911   & 56  & 855 \\
-        $M_{1B}$          & 71,1  & 447   & 943   & 55  & 888 \\
-        $M_{2A}$          & 241,2 & 587   & 423   & 124 & 299 \\
-        $M_{2B}$          & 241,1 & 587   & 392   & 124 & 268 \\
-        $M_{3A}$          & 241,2 & 636   & 213   & 176 & 37 \\
-        $M_{3B}$          & 241,1 & 636   & 212   & 176 & 36 \\
-        $M_{4A}$          & 50,0  & 525   & 525   & 111 & 414 \\
-        $M_{4B}$          & 142,3 & 525   & 253   & 111 & 142 \\
-        $M_4$             & 471,8 & 525   & 239   & 111 & 128 \\
-        $M_5$             & 471,8 & 604   & 188   & 153 & 35 \\
-        $M_{5C}$          & 471,8 & 612   & 1373  & 147 & 1226 \\
-        $M_1$, $M_{11}$   & 483   & 462   & 701   & 67  & 634 \\
+        $M_{1A}$           & 71,2  & 447   & 911   & 56  & 856 \\
+        $M_{1B}$           & 71,2  & 446   & 961   & 55  & 906 \\
+        $M_{2A}$           & 240,4 & 588   & 420   & 124 & 296 \\
+        $M_{2B}$           & 240,3 & 588   & 372   & 124 & 247 \\
+        $M_{3A}$           & 240,4 & 635   & 215   & 176 & 39 \\
+        $M_{3B}$           & 240,3 & 635   & 214   & 176 & 38 \\
+        $M_{4A}$           & 50,0  & 525   & 525   & 111 & 414 \\
+        $M_{4B}$           & 142,4 & 525   & 254   & 111 & 143 \\
+        $M_4$              & 471,2 & 525   & 236   & 111 & 125 \\
+        $M_5$              & 471,2 & 586   & 1062  & 146 & 916 \\
+        $M_{5C}$           & 471,2 & 738   & 503   & 159 & 344 \\
+        $M_{EXa}$          & 169,1 & 525   & 545   & 111 & 434 \\
+        $M_{EXac}$         & 169,1 & 585   & 620   & 103 & 517 \\
+        $M_{EXb}$          & 169,1 & 525   & 546   & 111 & 435 \\
+        $M_{EXbc}$         & 169,1 & 585   & 669   & 102 & 567 \\
+        \midrule
+        $M_1$, $M_{11}$    & 520,3 & 465   & 701   & 68  & 633 \\
+        $M_{S1}$, $M_{S11}$   & 520,3 & 587 & 397   & 159 & 238 \\
+        $M_{S1C}$, $M_{S11C}$ & 520,3 & 570 & 702   & 102 & 600 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Ponto de funcionamento dos ramos de polarização (valores absolutos).}
+    \label{tab:op_bias}
+    \small
+    \begin{tabular}{lccccc}
+        \toprule
+        Transístor & $I_D$ [$\mu$A] & $V_{GS}$ [mV] & $V_{DS}$ [mV] & $V_{DSAT}$ [mV] & $V_{DS} - V_{DSAT}$ [mV] \\
+        \midrule
+        $M_{PR}$    & 26,6 & 525 & 1214 & 111 & 1103 \\
+        $M_{NR}$    & 26,6 & 587 & 587  & 160 & 427 \\
+        $M_{PB1}$   & 72,4 & 525 & 832  & 78  & 754 \\
+        $M_{NB2}$   & 72,4 & 504 & 504  & 68  & 436 \\
+        $M_{NB1}$   & 72,4 & 464 & 464  & 72  & 392 \\
+        $M_{PB3}$   & 13,1 & 525 & 998  & 111 & 887 \\
+        $M_{NB3}$   & 13,1 & 802 & 802  & 333 & 470 \\
+        $M_{NB4}$   & 26,8 & 587 & 669  & 160 & 509 \\
+        $M_{PB4a}$  & 26,8 & 531 & 531  & 115 & 416 \\
+        $M_{PB4b}$  & 26,8 & 600 & 600  & 124 & 476 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Tensões dos nós internos no ponto de funcionamento.}
+    \label{tab:nos_final}
+    \small
+    \begin{tabular}{lc|lc}
+        \toprule
+        Nó & Tensão [V] & Nó & Tensão [V] \\
+        \midrule
+        $net1$ (cauda)        & 1,546 & $V_{ctr}$              & 1,564 \\
+        $V_x$                 & 0,585 & $net2$ (fonte de $M_{5C}$) & 1,062 \\
+        $net5$                & 0,635 & $V_{out} = V_{outR}$    & 1,099 \\
+        $net10$               & 0,214 & $V_{IB}$                & 1,275 \\
+        $V_{B3}$              & 0,802 & $V_{BN}$ / $V_{BN,c}$   & 0,587 / 0,968 \\
+        $V_{BP,c}$            & 0,669 &                         &  \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 Todos os transístores estão saturados ($V_{DS} > V_{DSAT}$). As correntes confirmam a polarização prevista:
-$I_{D2B} = I_{D1B} + I_{extra} = 71{,}1 + 170 = 241~\mu$A, a cauda é $2\,I_{D1B} = 142~\mu$A e a corrente do amplificador
-é $I_B + I_{D4B} + 2\,I_{extra} + I_{D4} = 50 + 142 + 340 + 472 \approx 1004~\mu$A, igual ao $I_{VDD}$ medido. As margens de
-saturação mais apertadas são as de $M_3$ e $M_5$ (cerca de 35~mV), que partilham o nó de menor tensão do circuito, e a de
-$M_4$ (128~mV), limitada por $V_{SD4} = V_{DD} - V_{ctr} = 1{,}8 - 1{,}561 = 0{,}239$~V, como previsto na
-Secção~\ref{subsubsec:criterios}. Os seguidores $M_1$ e $M_{11}$ operam com $V_{GS} = 462$~mV, abaixo de
-$V_{th} = 581$~mV, ou seja, em inversão fraca a moderada, o que lhes dá um $g_m/I_D$ elevado. Como têm o mesmo ponto de
-funcionamento, $V_{out} = V_{outR} = 1{,}099$~V.
+$I_{D2B} = I_{D1B} + I_{extra} = 71{,}2 + 169{,}1 = 240{,}3~\mu$A, a cauda é $2\,I_{D1B} = 142{,}4~\mu$A, e a corrente do
+amplificador é a soma do núcleo e dos ramos de polarização:
+\begin{equation}
+    I_{VDD} = \underbrace{I_B + I_{D4B} + 2\,I_{extra} + I_{D4}}_{50 + 142{,}4 + 338{,}2 + 471{,}2 \,=\, 1001{,}8~\mu\text{A}}
+    + \underbrace{I_{PR} + I_{PB1} + I_{PB3} + I_{NB4}}_{26{,}6 + 72{,}4 + 13{,}1 + 26{,}8 \,=\, 138{,}8~\mu\text{A}}
+    = 1140{,}6~\mu\text{A},
+\end{equation}
+igual ao $I_{VDD}$ medido (1,141~mA). As margens de saturação mais apertadas são as de $M_{3A}$ e $M_{3B}$ (cerca de 38~mV),
+fixadas por $V_{B3}$: $V_{DS3} = V_{B3} - V_{GS2} = 0{,}802 - 0{,}588 = 0{,}214$~V. Esta margem pode ser aumentada subindo
+$V_{B3}$ até cerca de 0,85~V, dentro da janela da Secção~\ref{subsec:bias}. A margem de $M_4$ (125~mV) continua limitada
+por $V_{SD4} = V_{DD} - V_{ctr} = 1{,}8 - 1{,}564 = 0{,}236$~V, como previsto na Secção~\ref{subsubsec:criterios}. Com a
+gate de $M_{5C}$ em $V_{DD}$, $M_5$ deixou de ser o transístor com menos margem (passou de 35 para 916~mV). Os seguidores
+$M_1$ e $M_{11}$ operam com $V_{GS} = 465$~mV, abaixo de $V_{th} = 581$~mV, ou seja, em inversão fraca a moderada, o que lhes
+dá um $g_m/I_D$ elevado. Como têm o mesmo ponto de funcionamento, $V_{out} = V_{outR} = 1{,}099$~V.
 
 \subsubsection{Resposta em frequência em malha aberta}
 
@@ -1215,54 +1383,136 @@ funcionamento, $V_{out} = V_{outR} = 1{,}099$~V.
     \centering
     \includegraphics[width=\linewidth]{IMAGENS/ganho_fase.png}
     \caption{Ganho de malha do circuito final (análise \texttt{stb}): módulo (em cima) e fase (em baixo).
-    Marcadores: $|L| = 0$~dB a 107,87~MHz e fase de $-113{,}5^\circ$ a essa frequência.}
+    Marcadores: $|L| = 0$~dB a 113,7~MHz e fase de $-117{,}9^\circ$ a essa frequência.}
     \label{fig:stb_final}
 \end{figure}
 
-A Tabela~\ref{tab:stb_final} resume os valores medidos na Fig.~\ref{fig:stb_final}. O ganho DC é de 63,11~dB (1432~V/V),
-o polo dominante está a 66,3~kHz e o ganho de malha cruza os 0~dB a 107,9~MHz, onde a fase vale $-113{,}5^\circ$, o que dá
-$PM = 180^\circ - 113{,}5^\circ = 66{,}5^\circ$. O produto $A_0 \cdot f_{p1} = 1432 \times 66{,}3~\text{kHz} = 95$~MHz é próximo
-do GBW medido, como esperado para um sistema de polo dominante. Acima do GBW, os polos não dominantes levam a fase abaixo de
-$-180^\circ$. Nas frequências muito altas a fase volta a subir e o módulo estabiliza em cerca de $-75$~dB, devido aos
-caminhos diretos através das capacidades flutuantes ($C_C$ e $C_{gd}$), que já não são amplificação e não afetam a
-estabilidade.
+A Tabela~\ref{tab:stb_final} resume os valores medidos na Fig.~\ref{fig:stb_final}. O ganho DC é de 63,68~dB (1528~V/V),
+a frequência de $-3$~dB é de 62,3~kHz e o ganho de malha cruza os 0~dB a 113,7~MHz, onde a fase vale $-117{,}9^\circ$, o que
+dá $PM = 180^\circ - 117{,}9^\circ = 62{,}1^\circ$. O produto $A_0 \cdot f_{-3dB} = 1528 \times 62{,}3~\text{kHz} = 95$~MHz é
+próximo do GBW medido, como esperado para um sistema de polo dominante. Acima do GBW, os polos não dominantes levam a fase
+abaixo de $-180^\circ$. Nas frequências muito altas a fase volta a subir e o módulo estabiliza, devido aos caminhos diretos
+através das capacidades flutuantes ($C_C$ e $C_{gd}$), que já não são amplificação e não afetam a estabilidade.
 
 \begin{table}[H]
     \centering
-    \caption{Parâmetros do amplificador final: valor pretendido e valor obtido.}
+    \caption{Parâmetros do circuito final: valor pretendido e valor obtido.}
     \label{tab:stb_final}
     \begin{tabular}{lcc}
         \toprule
         Parâmetro & Pretendido & Obtido \\
         \midrule
-        $A_0$ [dB]                 & $> 46$                 & 63,11 \\
-        $GBW$ [MHz]                & $\ge 100$              & 107,9 \\
-        $f_{p2}$ [MHz]             & $\ge 2{,}5\,GBW$       & 242,5 \\
-        $f_{p3}$ [MHz]             & $\ge 4\,GBW$           & 400,9 \\
-        PM [$^\circ$]              & $\ge 60$               & 66,5 \\
-        $I_{VDD}$ (amplificador) [mA] & mínimo              & 1,004 \\
-        Corrente total [mA]        & mínimo                 & 1,97 \\
-        Potência total [mW]       & mínimo                 & 3,546 \\
-        FOM [V$^{-1}$]             & máximo                 & 1537 \\
+        $A_0$ [dB]                     & $> 46$             & 63,68 \\
+        $GBW$ [MHz]                    & $\ge 100$          & 113,7 \\
+        $f_{p2}$ [MHz]                 & $\ge 2{,}5\,GBW$   & 241,7 \\
+        $f_{p3}$ [MHz]                 & $\ge 4\,GBW$       & 427,1 \\
+        PM [$^\circ$]                  & $\ge 60$           & 62,1 \\
+        Queda no 1.º ciclo [mV]        & $< 50$             & 47,3 \\
+        Erro de \textit{settling} [\%] & $< 0{,}05$         & 0,011 \\
+        $I_{VDD}$ (amplificador) [mA]  & mínimo             & 1,141 \\
+        Corrente total [mA]            & mínimo             & 2,181 \\
+        Potência total [mW]            & mínimo             & 3,926 \\
+        FOM [V$^{-1}$]                 & máximo             & 1522 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-O amplificador final cumpre o ganho, o GBW e a margem de fase com $I_{VDD} = 1{,}004$~mA. A corrente total, incluindo os
-seguidores $M_1$ e $M_{11}$ ($2 \times 483~\mu$A), é de 1,97~mA, o que corresponde a 3,55~mW com $V_{DD} = 1{,}8$~V. Como a
-corrente dos seguidores não entra no FOM, este é calculado apenas com a corrente do amplificador:
+O circuito final cumpre todas as especificações com $I_{VDD} = 1{,}141$~mA. A corrente total, incluindo os seguidores
+$M_1$ e $M_{11}$ ($2 \times 520~\mu$A), é de 2,181~mA, o que corresponde a 3,93~mW com $V_{DD} = 1{,}8$~V. Como a corrente
+dos seguidores não entra no FOM, este é calculado apenas com a corrente do amplificador:
 \begin{equation}
-    FOM = \frac{A_{DC}\cdot GBW\cdot C_P}{I_{VDD}} = \frac{1432 \cdot 107{,}9~\text{MHz} \cdot 9{,}995~\text{pF}}{1{,}004~\text{mA}}
-    \approx 1{,}537\times10^{3}~\text{V}^{-1}
+    FOM = \frac{A_{DC}\cdot GBW\cdot C_P}{I_{VDD}} = \frac{1528 \cdot 113{,}7~\text{MHz} \cdot 9{,}995~\text{pF}}{1{,}141~\text{mA}}
+    \approx 1{,}52\times10^{3}~\text{V}^{-1}
 \end{equation}
+
 Os valores de $f_{p2}$ e $f_{p3}$ da tabela foram obtidos com as expressões aproximadas, que assumem polos reais e bem
-separados. No circuito final, os dois polos não dominantes (242,5 e 400,9~MHz) estão próximos entre si e do zero $z_1$
-(183,4~MHz), pelo que, na realidade, formam um par de polos complexos conjugados, tal como já se tinha verificado com o
+separados. No circuito final, os dois polos não dominantes (241,7 e 427,1~MHz) estão próximos entre si e do zero $z_1$
+(183~MHz), pelo que, na realidade, formam um par de polos complexos conjugados, tal como já se tinha verificado com o
 modelo exato no dimensionamento inicial (Secção~\ref{subsubsec:stb}). Isto é visível no diagrama de Bode da
 Fig.~\ref{fig:stb_final}: logo acima do GBW, o módulo apresenta um pequeno patamar seguido de uma queda mais rápida do que
 20~dB/década, e a fase desce bruscamente. Nesta situação, os valores individuais de $p_2$ e $p_3$, e os critérios de
 $2{,}5\,GBW$ e $4\,GBW$ usados no dimensionamento, servem apenas como orientação. A verificação que conta é a margem de
-fase medida diretamente na simulação, $66{,}5^\circ$, que cumpre a especificação.
+fase medida diretamente na simulação, $62{,}1^\circ$, que cumpre a especificação.
+
+\subsubsection{Efeito da substituição das fontes ideais}
+
+A Tabela~\ref{tab:ideal_vs_real} compara o circuito com fontes ideais e o circuito final.
+
+\begin{table}[H]
+    \centering
+    \caption{Circuito com fontes ideais e circuito final com polarização por transístores.}
+    \label{tab:ideal_vs_real}
+    \small
+    \begin{tabular}{lcc}
+        \toprule
+        Grandeza & Fontes ideais & Polarização com transístores \\
+        \midrule
+        $A_0$ [dB]                          & 63,11  & 63,68 \\
+        $GBW$ [MHz]                         & 107,9  & 113,7 \\
+        PM [$^\circ$]                       & 66,5   & 62,1 \\
+        Queda no 1.º ciclo [mV]             & 47,6   & 47,3 \\
+        Erro de \textit{settling} [\%]      & 0,015  & 0,011 \\
+        Erro estático [$\mu$V]              & $-612$ & $-715$ \\
+        $I_{VDD}$ (amplificador) [mA]       & 1,004  & 1,141 \\
+        Corrente total [mA]                 & 1,970  & 2,181 \\
+        $Z_{out}$ (DC) [$\Omega$]           & 84,3   & 78,8 \\
+        $Z_{out}$ (250~MHz) [$\Omega$]      & 54,9   & 53,2 \\
+        Ruído em $V_{out}$ [$\mu$V$_{rms}$] & 88,6   & 132,5 \\
+        PSRR (DC) [dB]                      & 65,3   & 68,3 \\
+        PSRR (250~MHz) [dB]                 & 9,3    & 8,7 \\
+        FOM [V$^{-1}$]                      & 1537   & 1522 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As diferenças têm causas identificáveis:
+\begin{itemize}
+    \item \textbf{Ganho:} sobe 0,6~dB, porque $M_5$, que com $V_{B3}$ ideal estava no limite da saturação (35~mV de margem),
+    passa a ter $V_{DS} = 1{,}06$~V com a gate de $M_{5C}$ em $V_{DD}$.
+    \item \textbf{Margem de fase:} desce $4{,}4^\circ$. As fontes reais acrescentam capacidade nos nós que definem os polos não
+    dominantes: o dreno de $M_{EXbc}$ em $V_x$, o de $M_{EXac}$ em $net5$ e o de $M_{S1C}$ em $V_{outR}$. O GBW mais alto também
+    aproxima o cruzamento desses polos.
+    \item \textbf{Ruído:} aumenta cerca de 50\,\%, porque as fontes ideais não têm ruído e os transístores de polarização têm,
+    sobretudo as fontes $I_{extra}$, que injetam corrente diretamente nos nós do primeiro andar.
+    \item \textbf{Consumo:} os ramos de referência acrescentam 138,8~$\mu$A ao amplificador, e as fontes dos seguidores
+    passam de 483 para 520~$\mu$A cada (erro de cópia de $V_{BN}$), o que não entra no FOM.
+\end{itemize}
+O \textit{settling} e a queda não pioram: dependem sobretudo de $g_{m11}$ e de $C_D$, e $g_{m11}$ até aumentou
+(de 11,49 para 12,3~mS) com a corrente maior nos seguidores.
+
+\begin{table}[H]
+    \centering
+    \caption{Dimensões finais (todos os transístores com $W = 2~\mu$m por dedo e 5 dedos, exceto onde indicado).}
+    \label{tab:final_dim}
+    \small
+    \begin{tabular}{lcc|lcc}
+        \toprule
+        Elemento & $m$ & $L$ & Elemento & $m$ & $L$ \\
+        \midrule
+        \multicolumn{6}{l}{\textit{Amplificador}} \\
+        $M_{1A}$, $M_{1B}$     & 28  & 300~nm      & $M_{4A}$ ($0{,}1\,M_4$) & 8   & 1,5~$\mu$m \\
+        $M_{2A}$, $M_{2B}$     & 5   & 500~nm      & $M_{4B}$ ($0{,}3\,M_4$) & 24  & 1,5~$\mu$m \\
+        $M_{3A}$, $M_{3B}$     & 4   & 1~$\mu$m    & $M_4$                   & 80  & 1,5~$\mu$m \\
+        $M_5$                  & 6   & 500~nm      & $M_{5C}$                & 6   & 500~nm \\
+        $M_{EXa}$, $M_{EXb}$   & 27  & 1,5~$\mu$m  & $M_{EXac}$, $M_{EXbc}$  & 10  & 300~nm \\
+        \midrule
+        \multicolumn{6}{l}{\textit{Seguidores e respetivas fontes}} \\
+        $M_1$, $M_{11}$ (nch\_25\_dnw) & 180 & 280~nm & $M_{S1}$, $M_{S11}$ & 20 & 2~$\mu$m \\
+                               &     &             & $M_{S1C}$, $M_{S11C}$   & 12  & 300~nm \\
+        \midrule
+        \multicolumn{6}{l}{\textit{Polarização}} \\
+        $M_{PR}$               & 4   & 1,5~$\mu$m  & $M_{NR}$                & 1   & 2~$\mu$m \\
+        $M_{PB3}$              & 2   & 1,5~$\mu$m  & $M_{NB3}$ ($W = 1{,}65~\mu$m, 1 dedo) & 1 & 3~$\mu$m \\
+        $M_{NB4}$              & 1   & 2~$\mu$m    & $M_{PB4a}$, $M_{PB4b}$  & 4   & 1,5~$\mu$m \\
+        $M_{PB1}$              & 4   & 1,5~$\mu$m  & $M_{NB1}$, $M_{NB2}$    & 1   & 2~$\mu$m \\
+        \midrule
+        \multicolumn{6}{l}{\textit{Componentes passivos e referência}} \\
+        $C_C$                  & \multicolumn{2}{c|}{2,75~pF} & $C_P$ ($10 \times 999{,}5$~fF) & \multicolumn{2}{c}{9,995~pF} \\
+        $C_D$                  & \multicolumn{2}{c|}{9~pF}    & $C_0$ (desacoplamento de $V_{B3}$) & \multicolumn{2}{c}{500~fF} \\
+        $I_B$ (referência ideal) & \multicolumn{2}{c|}{50~$\mu$A} & $V_{ref}$          & \multicolumn{2}{c}{1,1~V} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 % ============================================================ IMPEDANCIA DE SAIDA ============================================================
 % ========== Alíneas f) e i) ==========
@@ -1531,33 +1781,32 @@ A Tabela~\ref{tab:resumo_final} compara o desempenho do circuito final com as es
 
 \begin{table}[H]
     \centering
-    \caption{Desempenho do circuito final face às especificações.}
+    \caption{Desempenho do circuito final (polarização com transístores) face às especificações.}
     \label{tab:resumo_final}
     \begin{tabular}{lcc}
         \toprule
         Parâmetro & Especificação & Obtido \\
         \midrule
-        $A_0$                        & $> 46$~dB      & 63,11~dB \\
-        $GBW$                        & $\ge 100$~MHz  & 107,9~MHz \\
-        Margem de fase               & $\ge 60^\circ$ & $66{,}5^\circ$ \\
-        Queda inicial (1.º ciclo / máxima) & $< 50$~mV & 47,6 / 48,3~mV \\
-        Erro de \textit{settling}    & $< 0{,}05$\%   & 0,015\% \\
-        Erro total face a $V_{ref}$  & --             & 0,071\% \\
-        $I_{VDD}$ (amplificador)     & mínimo         & 1,004~mA \\
-        Corrente total (com seguidores) & --          & 1,97~mA \\
-        Potência total ($V_{DD} = 1{,}8$~V) & --       & 3,55~mW \\
-        $Z_{out}(0)$ / $Z_{out}(250~\text{MHz})$ & -- & 84,3 / 54,9~$\Omega$ \\
-        Ruído de saída (1~Hz a 10~GHz) & --           & 88,6~$\mu$V$_{rms}$ \\
-        Ruído branco (10~MHz)        & --             & 5,89~nV/$\sqrt{\text{Hz}}$ \\
-        $PSRR^+(0)$ / $PSRR^+(250~\text{MHz})$ & --   & 65,3 / 9,3~dB \\
-        FOM                          & máximo         & $1{,}54\times10^3$~V$^{-1}$ \\
+        $A_0$                        & $> 46$~dB      & 63,68~dB \\
+        $GBW$                        & $\ge 100$~MHz  & 113,7~MHz \\
+        Margem de fase               & $\ge 60^\circ$ & $62{,}1^\circ$ \\
+        Queda inicial (1.º ciclo / máxima) & $< 50$~mV & 47,3 / 48,0~mV \\
+        Erro de \textit{settling}    & $< 0{,}05$\%   & 0,011\% \\
+        Erro total face a $V_{ref}$  & --             & 0,054\% \\
+        $I_{VDD}$ (amplificador, com polarização) & mínimo & 1,141~mA \\
+        Corrente total (com seguidores) & --          & 2,181~mA \\
+        Potência total ($V_{DD} = 1{,}8$~V) & --       & 3,93~mW \\
+        $Z_{out}(0)$ / $Z_{out}(250~\text{MHz})$ & -- & 78,8 / 53,2~$\Omega$ \\
+        Ruído de saída (1~Hz a 10~GHz) & --           & 132,5~$\mu$V$_{rms}$ \\
+        $PSRR^+(0)$ / $PSRR^+(250~\text{MHz})$ & --   & 68,3 / 8,7~dB \\
+        FOM                          & máximo         & $1{,}52\times10^3$~V$^{-1}$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\linewidth]{IMAGENS/valores.png}
+    \includegraphics[width=0.75\linewidth]{IMAGENS/fullMetricBehavior.png}
     \caption{Resultados do circuito final no Maestro, com as variáveis de projeto.}
     \label{fig:valores_maestro}
 \end{figure}

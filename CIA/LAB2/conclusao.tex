@@ -5,16 +5,16 @@
 \label{sec:conclusao}
 
 
-Ao longo deste trabalho houve algumas peripécias, mas no fim o conversor SIC funcionou como esperado, e cada etapa
-ajudou a perceber melhor o circuito. Com interruptores quase ideais, a simulação confirmou a teoria: a tensão de saída
-ficou a 2,4\,\% de $V_{IN}/(1+D)$ e a corrente média na bobina a 0,6\,\% de $I_{out}/(1+D)$. Tal como nas Figs.~5 e~8
-do artigo, o SIC tem menos corrente e menos \textit{ripple} na bobina do que um \textit{buck}. O controlador regulou a
-saída com um erro de 4 a 7~mV, próximo do previsto, para todas as cargas testadas, e a capacidade parasita de 34~pF
-baixou a eficiência 5 a 7 pontos, mais para tensões de saída altas, também como no artigo.
+Ao longo deste trabalho, pudemos concluir que o processo do dimensionamento e simulação do conversor SIC 
+resultou num dispositivo que funcionou como esperado, e cada etapa ajudou a perceber melhor o circuito. Com interruptores quase ideais, 
+a simulação confirmou a suposição teórica de que a tensão de saída ficaria a 2,4\,\% de $V_{IN}/(1+D)$ e a corrente média na bobina a 0,6\,\% de $I_{out}/(1+D)$. 
+Tal como nas Figs.~5 e~8 do artigo de N. Tang \textit{et. al} \cite{tang2021}, o SIC tem menos corrente e menos \textit{ripple} na bobina do que um \textit{buck}. 
+O controlador regulou a saída com um erro de 4 a 7~mV, próximo do previsto, para todas as cargas testadas, e a capacidade parasita de 34~pF
+baixou a eficiência 5 a 7 pontos percentuais, mais para tensões de saída altas, também como no artigo.
 
 Houve, no entanto, resultados diferentes do esperado. Mesmo no caso quase ideal, a tensão de saída ficou abaixo da
 teoria e a eficiência em 97\,\%, por causa da redistribuição de carga entre $C_1$ e $C_{out}$. Depois, cada perda
-acrescentada baixou a tensão de saída e a eficiência: com as resistências do artigo, $V_{out}$ desceu 16 a 23\,\% e a
+acrescentada baixou a tensão de saída e a eficiência. Com as resistências do artigo, $V_{out}$ desceu 16 a 23\,\% e a
 eficiência caiu para cerca de 80\,\%, sobretudo por causa da bobina. A expressão com perdas falha para $D$ alto, porque
 $C_1$ não chega a descarregar em $\Phi_1$, e a fórmula do \textit{ripple} da tensão de saída deu valores até 24\,\%
 acima do simulado, porque despreza o \textit{ripple} da corrente na bobina. Vimos também que o conversor só consegue
@@ -29,6 +29,6 @@ internos. Pela mesma razão, $R_{on} = 0$ não convergia e usou-se 1~m$\Omega$. 
 fase errada, a realimentação ficava positiva, até percebermos que o PWM tem de comandar $\Phi_1$. Na versão com
 transístores, as gates de $S_1$ e $S_2$ estavam limitadas a 1~V, o que deixava o $V_{GS}$ em 0,4~V e a tensão de saída
 em cerca de 0,4~V, e foi preciso comandá-las com 1,6~V. Por fim, em malha fechada o \textit{duty-cycle} varia aos
-saltos, o que estragou algumas medidas, como o erro em $R_{load} = 2{,}5~\Omega$ e o \textit{ripple} com a bobina
-real. Em resumo, o SIC cumpre o que o artigo promete, mas o desempenho final depende muito do que está à sua volta: a
+saltos, o que deteriorou algumas medidas, como o erro em $R_{load} = 2{,}5~\Omega$ e o \textit{ripple} com a bobina
+real. Em resumo, o SIC cumpre o que o artigo promete, mas o desempenho final depende muito de elementos externos a ele, como a
 resistência da bobina, as capacidades parasitas e o circuito que comanda os interruptores.
